@@ -1,0 +1,290 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8">
+  <div class="container mx-auto px-4">
+    <!-- Header -->
+    <div class="bg-white rounded-2xl shadow-xl p-6 mb-6">
+      <div class="flex justify-between items-center">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-800">⚡ Add Meter Reading (Admin)</h1>
+          <p class="text-gray-600 mt-1">Add meter readings for any customer with date/time selection</p>
+        </div>
+        <a href="{{ url_for('admin_dashboard') }}" 
+           class="px-6 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition">
+          ← Back to Dashboard
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Main Form -->
+      <div class="lg:col-span-2">
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h2 class="text-xl font-semibold text-gray-800 mb-6">Enter Meter Reading Details</h2>
+          
+          <form method="post" enctype="multipart/form-data" class="space-y-6">
+            <!-- Consumer Number -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Consumer Number *</label>
+              <input type="number" name="consumerno" required
+                     placeholder="Enter consumer number"
+                     class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                     onchange="fetchCustomerDetails(this.value)">
+            </div>
+
+            <!-- Customer Info Display -->
+            <div id="customer-info" class="hidden bg-blue-50 rounded-lg p-4">
+              <h3 class="font-semibold text-blue-800 mb-2">Customer Information</h3>
+              <div id="customer-details" class="text-sm text-blue-700"></div>
+            </div>
+
+            <!-- Reading Type Selection -->
+            <div class="mb-6">
+              <label class="block text-sm font-medium text-gray-700 mb-3">Reading Method</label>
+              <div class="flex space-x-4">
+                <label class="flex items-center">
+                  <input type="radio" name="reading_type" value="manual" checked 
+                         class="mr-2 text-blue-600" onchange="togglePhotoUpload()">
+                  <span class="text-gray-700">📝 Manual Entry</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="radio" name="reading_type" value="photo" 
+                         class="mr-2 text-blue-600" onchange="togglePhotoUpload()">
+                  <span class="text-gray-700">📸 Photo + Manual</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Date and Time Selection -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Reading Date *</label>
+                <input type="date" name="reading_date" required
+                       value="{{ datetime.now().strftime('%Y-%m-%d') }}"
+                       max="{{ datetime.now().strftime('%Y-%m-%d') }}"
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Month *</label>
+                <select name="reading_month" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                  {% set months = ['January', 'February', 'March', 'April', 'May', 'June', 
+                                   'July', 'August', 'September', 'October', 'November', 'December'] %}
+                  {% for month in months %}
+                    <option value="{{ month }}" {% if month == datetime.now().strftime('%B') %}selected{% endif %}>
+                      {{ month }}
+                    </option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Year *</label>
+                <select name="reading_year" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                  {% for year in range(2020, 2030) %}
+                    <option value="{{ year }}" {% if year == datetime.now().year %}selected{% endif %}>
+                      {{ year }}
+                    </option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+
+            <!-- Photo Upload (Hidden by default) -->
+            <div id="photo-upload" class="hidden">
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                📸 Upload Meter Photo (Optional - for verification)
+              </label>
+              <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-400 transition">
+                <input type="file" name="meter_image" accept="image/*" 
+                       class="hidden" id="photo-input" onchange="previewImage(this)">
+                <label for="photo-input" class="cursor-pointer">
+                  <div class="text-gray-500">
+                    <i class="fas fa-camera text-3xl mb-2"></i>
+                    <p>Click to upload meter photo</p>
+                    <p class="text-sm">Supports JPG, PNG</p>
+                  </div>
+                </label>
+                <div id="image-preview" class="mt-4 hidden">
+                  <img id="preview-img" class="max-w-xs mx-auto rounded-lg shadow">
+                </div>
+              </div>
+            </div>
+
+            <!-- Meter Reading Input -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Current Meter Reading *</label>
+              <input type="number" name="current_reading" step="0.01" required
+                     placeholder="Enter current meter reading"
+                     class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-lg font-semibold"
+                     onchange="calculateUnits()">
+              <p class="text-sm text-gray-600 mt-1">Previous reading will be fetched automatically</p>
+            </div>
+
+            <!-- Real-time Calculation Display -->
+            <div id="calculation-display" class="hidden bg-green-50 rounded-lg p-4">
+              <h3 class="font-semibold text-green-800 mb-2">📊 Bill Preview</h3>
+              <div class="grid grid-cols-3 gap-4 text-sm">
+                <div>
+                  <span class="text-gray-600">Previous Reading:</span>
+                  <span id="previous-reading" class="font-semibold text-blue-800">-</span>
+                </div>
+                <div>
+                  <span class="text-gray-600">Units Consumed:</span>
+                  <span id="units-consumed" class="font-semibold text-orange-600">0</span>
+                </div>
+                <div>
+                  <span class="text-gray-600">Estimated Bill:</span>
+                  <span id="estimated-bill" class="font-semibold text-green-600">₹0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex space-x-4">
+              <button type="submit" 
+                      class="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all transform hover:scale-105">
+                <i class="fas fa-plus mr-2"></i>Add Reading & Generate Bill
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Sidebar Info -->
+      <div class="space-y-6">
+        <!-- Quick Actions -->
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">⚡ Quick Actions</h3>
+          <div class="space-y-3">
+            <a href="{{ url_for('upload_meter_image') }}" 
+               class="w-full bg-purple-600 text-white text-center py-2 px-4 rounded-lg hover:bg-purple-700 transition block">
+               📸 AI OCR Upload
+            </a>
+            <a href="{{ url_for('import_csv') }}" 
+               class="w-full bg-green-600 text-white text-center py-2 px-4 rounded-lg hover:bg-green-700 transition block">
+               📊 Bulk CSV Import
+            </a>
+            <a href="{{ url_for('generate_bills') }}" 
+               class="w-full bg-orange-600 text-white text-center py-2 px-4 rounded-lg hover:bg-orange-700 transition block">
+               💰 Generate Bills
+            </a>
+          </div>
+        </div>
+
+        <!-- Tariff Rates -->
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">💰 Tariff Rates</h3>
+          <div class="space-y-4">
+            {% for category, rates in config.tariff_rates.items() %}
+            <div>
+              <h4 class="font-semibold text-gray-700">{{ category.title() }}</h4>
+              <div class="text-xs space-y-1">
+                {% for slab in rates.slabs %}
+                <div class="flex justify-between">
+                  <span>
+                    {% if slab.to %}
+                      {{ slab.from }}-{{ slab.to }} units:
+                    {% else %}
+                      {{ slab.from }}+ units:
+                    {% endif %}
+                  </span>
+                  <span class="font-semibold">₹{{ "%.2f"|format(slab.rate) }}/unit</span>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Tips -->
+        <div class="bg-gradient-to-br from-yellow-50 to-orange-100 rounded-2xl p-6">
+          <h3 class="text-lg font-semibold text-orange-800 mb-3">💡 Admin Tips</h3>
+          <ul class="text-sm text-orange-700 space-y-2">
+            <li>• Verify consumer number before entering reading</li>
+            <li>• Use photo verification for accuracy</li>
+            <li>• Check for unusual consumption patterns</li>
+            <li>• Generate bills after adding readings</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let customerData = null;
+
+function togglePhotoUpload() {
+  const photoUpload = document.getElementById('photo-upload');
+  const radioValue = document.querySelector('input[name="reading_type"]:checked').value;
+  
+  if (radioValue === 'photo') {
+    photoUpload.classList.remove('hidden');
+  } else {
+    photoUpload.classList.add('hidden');
+  }
+}
+
+function previewImage(input) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById('preview-img').src = e.target.result;
+      document.getElementById('image-preview').classList.remove('hidden');
+    }
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+function fetchCustomerDetails(consumerno) {
+  if (!consumerno) return;
+  
+  // In a real implementation, this would make an AJAX call to fetch customer details
+  // For now, we'll show a placeholder
+  const customerInfo = document.getElementById('customer-info');
+  const customerDetails = document.getElementById('customer-details');
+  
+  customerDetails.innerHTML = `
+    <div class="grid grid-cols-2 gap-4">
+      <div>Consumer No: <strong>${consumerno}</strong></div>
+      <div>Loading customer details...</div>
+    </div>
+  `;
+  customerInfo.classList.remove('hidden');
+}
+
+function calculateUnits() {
+  const currentReading = parseFloat(document.querySelector('input[name="current_reading"]').value) || 0;
+  
+  if (currentReading > 0) {
+    // In a real implementation, this would fetch the previous reading via AJAX
+    // For now, we'll use a placeholder
+    const previousReading = 1000; // This should be fetched from the database
+    const units = currentReading - previousReading;
+    
+    if (units > 0) {
+      // Calculate estimated bill (using Domestic rates as default)
+      let estimatedBill = 0;
+      if (units <= 50) {
+        estimatedBill = units * 4.89 + 100 + 10 + 60;
+      } else if (units <= 150) {
+        estimatedBill = (50 * 4.89) + ((units - 50) * 5.40) + 100 + 10 + 60;
+      } else if (units <= 250) {
+        estimatedBill = (50 * 4.89) + (100 * 5.40) + ((units - 150) * 6.41) + 100 + 10 + 60;
+      } else {
+        estimatedBill = (50 * 4.89) + (100 * 5.40) + (100 * 6.41) + ((units - 250) * 7.16) + 100 + 10 + 60;
+      }
+      
+      document.getElementById('previous-reading').textContent = previousReading;
+      document.getElementById('units-consumed').textContent = units.toFixed(2);
+      document.getElementById('estimated-bill').textContent = '₹' + Math.ceil(estimatedBill).toFixed(2);
+      document.getElementById('calculation-display').classList.remove('hidden');
+    } else {
+      document.getElementById('calculation-display').classList.add('hidden');
+    }
+  } else {
+    document.getElementById('calculation-display').classList.add('hidden');
+  }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,561 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 py-8">
+  <div class="container mx-auto px-4 max-w-4xl">
+    <!-- Header -->
+    <div class="bg-white rounded-2xl shadow-xl p-6 mb-6">
+      <div class="flex justify-between items-center">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-800">📝 Manual Bill Entry</h1>
+          <p class="text-gray-600 mt-1">Create and manage your electricity bill manually</p>
+        </div>
+        <a href="{{ url_for('customer_dashboard') }}" 
+           class="px-6 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition">
+          ← Back to Dashboard
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Main Form -->
+      <div class="lg:col-span-2">
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-semibold text-gray-800">Enter Bill Details</h2>
+            <div class="flex space-x-2">
+              <button type="button" onclick="triggerImageUpload()" 
+                      class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition flex items-center">
+                <i class="fas fa-camera mr-2"></i>📸 Smart OCR Extract
+              </button>
+            </div>
+          </div>
+          
+          <!-- Smart OCR Upload Section (Hidden) -->
+          <div id="ocr-upload-section" class="hidden mb-6">
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-4 border-2 border-dashed border-blue-300">
+              <h3 class="font-semibold text-blue-800 mb-3">📸 Smart OCR Auto-Fill</h3>
+              <div class="flex items-center space-x-4">
+                <input type="file" id="ocr-image-input" accept="image/*" 
+                       class="hidden" onchange="processOCRImage(event)">
+                <label for="ocr-image-input" 
+                       class="cursor-pointer px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                  Choose Image
+                </label>
+                <span id="ocr-filename" class="text-gray-600 text-sm">No file selected</span>
+                <button type="button" onclick="cancelOCR()" 
+                        class="px-3 py-1 bg-gray-400 text-white rounded hover:bg-gray-500 transition text-sm">
+                  Cancel
+                </button>
+              </div>
+              <p class="text-blue-700 text-xs mt-2">
+                💡 Upload a photo of your meter or bill to automatically fill the form fields
+              </p>
+            </div>
+          </div>
+          
+          <!-- OCR Processing Status -->
+          <div id="ocr-status" class="hidden mb-6">
+            <div class="bg-yellow-50 rounded-lg p-4 border border-yellow-200">
+              <div class="flex items-center">
+                <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-yellow-600 mr-3"></div>
+                <span class="text-yellow-800 font-medium">Processing image with Smart OCR...</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- OCR Results Display -->
+          <div id="ocr-results" class="hidden mb-6">
+            <div class="bg-green-50 rounded-lg p-4 border-2 border-green-200">
+              <h3 class="font-semibold text-green-800 mb-3">✅ Smart OCR Results</h3>
+              <div id="ocr-results-content" class="text-sm space-y-2">
+                <!-- Results will be populated here -->
+              </div>
+            <!-- Action buttons with clear explanation -->
+            <div class="mt-4 bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+                <div class="text-sm text-yellow-800 mb-3">
+                    <strong>📋 Auto-Fill Policy:</strong><br>
+                    ✅ <strong>Will auto-fill:</strong> Current Reading, Previous Reading, Tariff Category, Connection Status, Notes<br>
+                    📝 <strong>Manual entry required:</strong> Bill Month, Bill Year, Bill Date (for accuracy)
+                </div>
+                <div class="flex space-x-3">
+                    <button type="button" onclick="acceptOCRResults()" 
+                            class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                      ✅ Accept & Auto-Fill Selected Fields
+                    </button>
+                    <button type="button" onclick="rejectOCRResults()" 
+                            class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                      ❌ Reject & Manual Entry
+                    </button>
+                </div>
+            </div>
+            </div>
+          </div>
+          
+          <form method="post" class="space-y-6" id="bill-form">
+            <!-- Date and Time Section -->
+            <div class="bg-blue-50 rounded-lg p-4">
+              <h3 class="font-semibold text-blue-800 mb-4">📅 Bill Period & Date</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Bill Month *</label>
+                  <select name="bill_month" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                    {% set months = ['January', 'February', 'March', 'April', 'May', 'June', 
+                                     'July', 'August', 'September', 'October', 'November', 'December'] %}
+                    {% for month in months %}
+                      <option value="{{ month }}" {% if month == datetime.now().strftime('%B') %}selected{% endif %}>
+                        {{ month }}
+                      </option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Bill Year *</label>
+                  <select name="bill_year" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                    {% for year in range(2020, 2030) %}
+                      <option value="{{ year }}" {% if year == datetime.now().year %}selected{% endif %}>
+                        {{ year }}
+                      </option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Bill Date</label>
+                  <input type="date" name="bill_date" 
+                         value="{{ datetime.now().strftime('%Y-%m-%d') }}"
+                         max="{{ datetime.now().strftime('%Y-%m-%d') }}"
+                         class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                </div>
+              </div>
+            </div>
+
+            <!-- Reading Details Section -->
+            <div class="bg-yellow-50 rounded-lg p-4">
+              <h3 class="font-semibold text-yellow-800 mb-4">⚡ Meter Reading Details</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Previous Reading (kWh)</label>
+                  <input type="number" name="previous_reading" step="0.01" required
+                         value="{{ previous_reading or 0 }}"
+                         class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                         onchange="calculateBill()">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Current Reading (kWh) *</label>
+                  <input type="number" name="current_reading" step="0.01" required
+                         placeholder="Enter current meter reading"
+                         class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                         onchange="calculateBill()">
+                </div>
+              </div>
+            </div>
+
+            <!-- Tariff Selection -->
+            <div class="bg-purple-50 rounded-lg p-4">
+              <h3 class="font-semibold text-purple-800 mb-4">💰 Tariff Category</h3>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Category *</label>
+                  <select name="tariff_category" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" onchange="calculateBill()">
+                    <option value="Domestic">🏠 Domestic</option>
+                    <option value="Commercial">🏢 Commercial</option>
+                    <option value="Industrial">🏭 Industrial</option>
+                    <option value="Agricultural">🚜 Agricultural</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Connection Status</label>
+                  <select name="connection_status" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                    <option value="Active">✅ Active</option>
+                    <option value="Suspended">⏸️ Suspended</option>
+                    <option value="Disconnected">❌ Disconnected</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Real-time Bill Preview -->
+            <div id="bill-preview" class="hidden bg-green-50 rounded-lg p-6 border-2 border-green-200">
+              <h3 class="font-semibold text-green-800 mb-4">💡 Bill Preview</h3>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-2">
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Units Consumed:</span>
+                    <span id="units-display" class="font-semibold">0 kWh</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Energy Charges:</span>
+                    <span id="energy-charges" class="font-semibold">₹0</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Fixed Charges:</span>
+                    <span id="fixed-charges" class="font-semibold">₹0</span>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Service Charge:</span>
+                    <span class="font-semibold">₹60</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Meter Rent:</span>
+                    <span class="font-semibold">₹10</span>
+                  </div>
+                  <div class="flex justify-between text-lg font-bold border-t pt-2">
+                    <span class="text-green-800">Total Amount:</span>
+                    <span id="total-amount" class="text-green-600">₹0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Additional Details -->
+            <div class="bg-gray-50 rounded-lg p-4">
+              <h3 class="font-semibold text-gray-800 mb-4">📋 Additional Information</h3>
+              <div class="grid grid-cols-1 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Notes/Comments (Optional)</label>
+                  <textarea name="notes" rows="3" 
+                           placeholder="Add any notes about this bill entry..."
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex space-x-4">
+              <button type="submit" name="action" value="save_draft"
+                      class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-6 rounded-lg transition">
+                <i class="fas fa-save mr-2"></i>Save as Draft
+              </button>
+              <button type="submit" name="action" value="generate_bill"
+                      class="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-green-700 hover:to-emerald-700 transition-all transform hover:scale-105">
+                <i class="fas fa-file-invoice-dollar mr-2"></i>Generate Bill & Make Payment Ready
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Sidebar Info -->
+      <div class="space-y-6">
+        <!-- Customer Info -->
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">👤 Account Details</h3>
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between">
+              <span class="text-gray-600">Consumer No:</span>
+              <span class="font-semibold">{{ session.consumerno }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Consumer Name:</span>
+              <span class="font-semibold">{{ session.consumername }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Current Status:</span>
+              <span class="font-semibold text-green-600">Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bill History -->
+        {% if recent_bills %}
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">📊 Recent Bills</h3>
+          <div class="space-y-2">
+            {% for bill in recent_bills[:3] %}
+            <div class="flex justify-between text-sm">
+              <span>{{ bill.month }} {{ bill.year }}</span>
+              <span class="font-semibold">₹{{ "%.2f"|format(bill.amountgen) }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Quick Help -->
+        <div class="bg-blue-50 rounded-2xl p-6">
+          <h3 class="text-lg font-semibold text-blue-800 mb-3">💡 Quick Help</h3>
+          <ul class="text-sm text-blue-700 space-y-1">
+            <li>• Enter accurate meter readings</li>
+            <li>• Select correct billing period</li>
+            <li>• Review bill preview before submitting</li>
+            <li>• Save as draft to complete later</li>
+            <li>• Generate bill to enable payment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Global variable to store OCR results
+let ocrData = null;
+
+function calculateBill() {
+    const previousReading = parseFloat(document.querySelector('input[name="previous_reading"]').value) || 0;
+    const currentReading = parseFloat(document.querySelector('input[name="current_reading"]').value) || 0;
+    const tariffCategory = document.querySelector('select[name="tariff_category"]').value;
+    
+    if (currentReading > previousReading) {
+        const unitsConsumed = currentReading - previousReading;
+        
+        // Simple calculation (you can enhance this with actual tariff rates)
+        let energyCharges = 0;
+        let fixedCharges = 100; // Default
+        
+        // Basic slab calculation for demonstration
+        if (unitsConsumed <= 50) {
+            energyCharges = unitsConsumed * 4.89;
+        } else if (unitsConsumed <= 150) {
+            energyCharges = (50 * 4.89) + ((unitsConsumed - 50) * 5.4);
+        } else if (unitsConsumed <= 250) {
+            energyCharges = (50 * 4.89) + (100 * 5.4) + ((unitsConsumed - 150) * 6.41);
+        } else {
+            energyCharges = (50 * 4.89) + (100 * 5.4) + (100 * 6.41) + ((unitsConsumed - 250) * 7.16);
+        }
+        
+        const totalAmount = Math.ceil(energyCharges + fixedCharges + 60 + 10); // +60 service +10 meter rent
+        
+        // Update display
+        document.getElementById('units-display').textContent = unitsConsumed.toFixed(2) + ' kWh';
+        document.getElementById('energy-charges').textContent = '₹' + energyCharges.toFixed(2);
+        document.getElementById('fixed-charges').textContent = '₹' + fixedCharges.toFixed(2);
+        document.getElementById('total-amount').textContent = '₹' + totalAmount.toFixed(2);
+        document.getElementById('bill-preview').classList.remove('hidden');
+    } else {
+        document.getElementById('bill-preview').classList.add('hidden');
+    }
+}
+
+// Smart OCR Functions
+function triggerImageUpload() {
+    document.getElementById('ocr-upload-section').classList.remove('hidden');
+}
+
+function cancelOCR() {
+    document.getElementById('ocr-upload-section').classList.add('hidden');
+    document.getElementById('ocr-status').classList.add('hidden');
+    document.getElementById('ocr-results').classList.add('hidden');
+    document.getElementById('ocr-image-input').value = '';
+    document.getElementById('ocr-filename').textContent = 'No file selected';
+    ocrData = null;
+}
+
+function processOCRImage(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    
+    // Update filename display
+    document.getElementById('ocr-filename').textContent = file.name;
+    
+    // Show processing status
+    document.getElementById('ocr-upload-section').classList.add('hidden');
+    document.getElementById('ocr-status').classList.remove('hidden');
+    document.getElementById('ocr-results').classList.add('hidden');
+    
+    // Create FormData for upload
+    const formData = new FormData();
+    formData.append('image', file);
+    
+    // Call Smart OCR API
+    fetch('/api/smart_ocr_extract', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        // Hide processing status
+        document.getElementById('ocr-status').classList.add('hidden');
+        
+        if (data.success) {
+            // Store OCR data globally
+            ocrData = data;
+            
+            // Display results
+            displayOCRResults(data);
+            document.getElementById('ocr-results').classList.remove('hidden');
+        } else {
+            // Show error
+            showOCRError(data.error);
+        }
+    })
+    .catch(error => {
+        document.getElementById('ocr-status').classList.add('hidden');
+        showOCRError('Network error: ' + error.message);
+    });
+}
+
+function displayOCRResults(data) {
+    const resultsContent = document.getElementById('ocr-results-content');
+    
+    let html = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">';
+    
+    // Left column - Reading details
+    html += '<div>';
+    html += `<div class="font-semibold text-gray-700 mb-2">📊 Meter Reading Details</div>`;
+    html += `<div class="text-sm space-y-1">`;
+    html += `<div class="flex justify-between"><span>Current Reading:</span><span class="font-semibold text-green-600">${data.current_reading || 'N/A'} kWh</span></div>`;
+    html += `<div class="flex justify-between"><span>Previous Reading:</span><span class="font-semibold">${data.previous_reading || 'N/A'} kWh</span></div>`;
+    if (data.validation && data.validation.units_consumed) {
+        html += `<div class="flex justify-between"><span>Units Consumed:</span><span class="font-semibold text-blue-600">${data.validation.units_consumed.toFixed(2)} kWh</span></div>`;
+    }
+    html += `<div class="flex justify-between"><span>Reading Confidence:</span><span class="font-semibold">${data.reading_confidence}%</span></div>`;
+    html += `</div></div>`;
+    
+    // Right column - Bill details
+    html += '<div>';
+    html += `<div class="font-semibold text-gray-700 mb-2">📅 Bill Information</div>`;
+    html += `<div class="text-sm space-y-1">`;
+    html += `<div class="flex justify-between"><span>Bill Month:</span><span class="font-semibold">${data.bill_month}</span></div>`;
+    html += `<div class="flex justify-between"><span>Bill Year:</span><span class="font-semibold">${data.bill_year}</span></div>`;
+    html += `<div class="flex justify-between"><span>Tariff Category:</span><span class="font-semibold text-purple-600">${data.tariff_category}</span></div>`;
+    html += `<div class="flex justify-between"><span>Connection Status:</span><span class="font-semibold text-green-600">${data.connection_status}</span></div>`;
+            html += `<div class="flex justify-between"><span>OCR Engine:</span><span class="font-semibold text-gray-600">${data.ocr_engine}</span></div>`;
+            html += `</div></div>`;
+            
+            html += '</div>';
+            
+            // Notes section if available
+            if (data.notes || data.raw_text_summary) {
+                html += '<div class="mt-4 p-3 bg-indigo-50 rounded-lg border border-indigo-200">';
+                html += '<div class="font-semibold text-indigo-800 mb-2">📝 Auto-extracted Notes</div>';
+                if (data.notes) {
+                    html += `<div class="text-sm text-indigo-700 mb-2">${data.notes}</div>`;
+                }
+                if (data.raw_text_summary && data.raw_text_summary !== data.notes) {
+                    html += `<div class="text-xs text-indigo-600"><strong>Text Summary:</strong> ${data.raw_text_summary}</div>`;
+                }
+                html += '</div>';
+            }
+            
+            // Validation message
+            if (data.validation && data.validation.reading_message) {
+                const messageClass = data.validation.reading_valid ? 'text-green-600' : 'text-red-600';
+                const icon = data.validation.reading_valid ? '✅' : '⚠️';
+                html += `<div class="mt-4 p-3 bg-gray-50 rounded-lg"><div class="${messageClass} font-medium">${icon} ${data.validation.reading_message}</div></div>`;
+            }
+    
+    // Additional details if available
+    if (data.consumer_number || data.meter_number) {
+        html += `<div class="mt-3 text-xs text-gray-600">`;
+        if (data.consumer_number) html += `Consumer Number: ${data.consumer_number} | `;
+        if (data.meter_number) html += `Meter Number: ${data.meter_number} | `;
+        html += `Processing Time: ${(data.processing_time * 1000).toFixed(0)}ms</div>`;
+    }
+    
+    resultsContent.innerHTML = html;
+}
+
+function showOCRError(error) {
+    const resultsDiv = document.getElementById('ocr-results');
+    resultsDiv.innerHTML = `
+        <div class="bg-red-50 rounded-lg p-4 border-2 border-red-200">
+            <h3 class="font-semibold text-red-800 mb-2">❌ OCR Processing Failed</h3>
+            <p class="text-red-700 text-sm mb-4">${error}</p>
+            <button type="button" onclick="cancelOCR()" 
+                    class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                Try Again
+            </button>
+        </div>
+    `;
+    resultsDiv.classList.remove('hidden');
+}
+
+function acceptOCRResults() {
+    if (!ocrData) return;
+    
+    // Auto-fill ONLY specific fields - keep date fields manual
+    
+    // 1. Meter Readings (AUTO-FILL)
+    if (ocrData.current_reading) {
+        document.querySelector('input[name="current_reading"]').value = ocrData.current_reading;
+    }
+    if (ocrData.previous_reading) {
+        document.querySelector('input[name="previous_reading"]').value = ocrData.previous_reading;
+    }
+    
+    // 2. Tariff Category (AUTO-FILL)
+    if (ocrData.tariff_category) {
+        document.querySelector('select[name="tariff_category"]').value = ocrData.tariff_category;
+    }
+    
+    // 3. Connection Status (AUTO-FILL)
+    if (ocrData.connection_status) {
+        document.querySelector('select[name="connection_status"]').value = ocrData.connection_status;
+    }
+    
+    // 4. Notes/Comments (AUTO-FILL if available)
+    const notesField = document.querySelector('textarea[name="notes"]');
+    if (notesField && ocrData.notes) {
+        // If notes field is empty, fill it; if not empty, append OCR notes
+        if (notesField.value.trim() === '') {
+            notesField.value = ocrData.notes;
+        } else {
+            notesField.value += '\n\n[OCR Auto-extracted]: ' + ocrData.notes;
+        }
+    }
+    
+    // NOTE: Date fields (bill_month, bill_year, bill_date) are NOT auto-filled
+    // Users must enter these manually for accuracy
+    
+    // Hide OCR sections
+    cancelOCR();
+    
+    // Recalculate bill with new values
+    calculateBill();
+    
+    // Show success message
+    const successDiv = document.createElement('div');
+    successDiv.className = 'bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4';
+    
+    // Create list of auto-filled fields
+    let autoFilledFields = [];
+    if (ocrData.current_reading) autoFilledFields.push('Current Reading');
+    if (ocrData.previous_reading) autoFilledFields.push('Previous Reading');
+    if (ocrData.tariff_category) autoFilledFields.push('Tariff Category');
+    if (ocrData.connection_status) autoFilledFields.push('Connection Status');
+    if (ocrData.notes) autoFilledFields.push('Notes/Comments');
+    
+    successDiv.innerHTML = `
+        <div class="flex items-center mb-2">
+            <span class="mr-2">✅</span>
+            <span><strong>Smart OCR Success!</strong> Auto-filled: ${autoFilledFields.join(', ')}</span>
+        </div>
+        <div class="text-sm">
+            📝 <strong>Please manually enter:</strong> Bill Month, Bill Year, and Bill Date for accuracy
+        </div>
+    `;
+    document.getElementById('bill-form').insertBefore(successDiv, document.getElementById('bill-form').firstChild);
+    
+    // Auto-remove success message after 5 seconds
+    setTimeout(() => {
+        successDiv.remove();
+    }, 5000);
+}
+
+function rejectOCRResults() {
+    cancelOCR();
+    // Optionally show message that manual entry is selected
+    const infoDiv = document.createElement('div');
+    infoDiv.className = 'bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded mb-4';
+    infoDiv.innerHTML = `
+        <div class="flex items-center">
+            <span class="mr-2">ℹ️</span>
+            <span>Manual entry mode selected. Please fill in the form fields manually.</span>
+        </div>
+    `;
+    document.getElementById('bill-form').insertBefore(infoDiv, document.getElementById('bill-form').firstChild);
+    
+    // Auto-remove info message after 3 seconds
+    setTimeout(() => {
+        infoDiv.remove();
+    }, 3000);
+}
+
+// Auto-calculate when page loads if values exist
+document.addEventListener('DOMContentLoaded', function() {
+    calculateBill();
+});
+</script>
+{% endblock %}

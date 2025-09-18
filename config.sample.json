@@ -1,0 +1,57 @@
+{
+    "host": "localhost",
+    "user": "root",
+    "password": "your_mysql_password_here",
+    "database": "electricity_billing_db",
+    
+    "company_name": "ARS Electricity Board",
+    "company_short_name": "ARS",
+    
+    "email": "your_email@gmail.com",
+    "password_email": "your_app_password_here",
+    "support_email": "support@company.com",
+    "support_phone": "1800-123-4567",
+    
+    "secret_key": "your_secret_key_here_change_this_in_production",
+    
+    "tariff_rates": {
+        "domestic": {
+            "fixed_charge": 100,
+            "slabs": [
+                {"from": 0, "to": 50, "rate": 4.89},
+                {"from": 51, "to": 150, "rate": 5.40},
+                {"from": 151, "to": 250, "rate": 6.41},
+                {"from": 251, "to": null, "rate": 7.16}
+            ]
+        },
+        "commercial": {
+            "fixed_charge": 200,
+            "slabs": [
+                {"from": 0, "to": 100, "rate": 6.50},
+                {"from": 101, "to": null, "rate": 7.80}
+            ]
+        },
+        "industrial": {
+            "fixed_charge": 500,
+            "slabs": [
+                {"from": 0, "to": null, "rate": 8.50}
+            ]
+        },
+        "agricultural": {
+            "fixed_charge": 50,
+            "slabs": [
+                {"from": 0, "to": null, "rate": 3.50}
+            ]
+        }
+    },
+    
+    "other_charges": {
+        "meter_rent": 10,
+        "service_charge": 60
+    },
+    
+    "razorpay": {
+        "key_id": "your_razorpay_key_id",
+        "key_secret": "your_razorpay_key_secret"
+    }
+}

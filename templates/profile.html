@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-2xl">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-4">My Profile</h1>
+    
+    <form method="POST" action="{{ url_for('profile') }}">
+        <!-- Read-only fields -->
+        <div class="mb-4">
+            <label class="block text-gray-700 text-sm font-bold mb-2">Full Name</label>
+            <input type="text" value="{{ customer.consumername }}" readonly class="bg-gray-100 shadow-inner appearance-none border rounded w-full py-2 px-3 text-gray-500 leading-tight focus:outline-none">
+        </div>
+        <div class="mb-4">
+            <label class="block text-gray-700 text-sm font-bold mb-2">Consumer Number</label>
+            <input type="text" value="{{ customer.consumerno }}" readonly class="bg-gray-100 shadow-inner appearance-none border rounded w-full py-2 px-3 text-gray-500 leading-tight focus:outline-none">
+        </div>
+
+        <!-- Editable fields -->
+        <div class="mb-4">
+            <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Email Address</label>
+            <input type="email" name="email" id="email" value="{{ customer.email }}" required class="shadow-inner appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div class="mb-6">
+            <label for="mobileno" class="block text-gray-700 text-sm font-bold mb-2">Mobile Number</label>
+            <input type="tel" name="mobileno" id="mobileno" value="{{ customer.mobileno or '' }}" required class="shadow-inner appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+
+        <div class="flex items-center justify-end space-x-4 mt-8">
+            <a href="{{ url_for('customer_dashboard') }}" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                Back to Dashboard
+            </a>
+            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                Save Changes
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

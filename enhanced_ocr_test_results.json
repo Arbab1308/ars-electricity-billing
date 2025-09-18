@@ -1,0 +1,69 @@
+{
+  "timestamp": "2025-09-17T10:12:57.231733",
+  "summary": {
+    "total_tests": 6,
+    "successful_tests": 6,
+    "perfect_matches": 4,
+    "good_matches": 5,
+    "success_rate": 100.0,
+    "accuracy_rate": 83.33333333333334,
+    "average_confidence": 89.66666666666667,
+    "grade": "A"
+  },
+  "detailed_results": [
+    {
+      "name": "Clear Digital Display",
+      "expected": 12847,
+      "extracted": 12847,
+      "confidence": 100,
+      "accuracy": "Perfect",
+      "success": true,
+      "method": "contrast_sharp_edge_enhanced_single_line"
+    },
+    {
+      "name": "Noisy Analog Meter",
+      "expected": 8563,
+      "extracted": 8563,
+      "confidence": 66.0,
+      "accuracy": "Perfect",
+      "success": true,
+      "method": "contrast_sharp_gaussian_adaptive_mean_morph2_single_block"
+    },
+    {
+      "name": "Low Contrast",
+      "expected": 25931,
+      "extracted": 25931,
+      "confidence": 100,
+      "accuracy": "Perfect",
+      "success": true,
+      "method": "contrast_sharp_gaussian_adaptive_mean_morph2_single_line"
+    },
+    {
+      "name": "Multiple Numbers",
+      "expected": 15234,
+      "extracted": 789456,
+      "confidence": 96.0,
+      "accuracy": "Poor (5082.2% error)",
+      "success": true,
+      "method": "contrast_sharp_edge_enhanced_single_block"
+    },
+    {
+      "name": "Rotated Image",
+      "expected": 67890,
+      "extracted": 61890,
+      "confidence": 76.0,
+      "accuracy": "Good (\u226410% error)",
+      "success": true,
+      "method": "brightness_contrast_bilateral_adaptive_mean_morph2_single_line"
+    },
+    {
+      "name": "Small Digits",
+      "expected": 34567,
+      "extracted": 34567,
+      "confidence": 100,
+      "accuracy": "Perfect",
+      "success": true,
+      "method": "high_contrast_edge_enhanced_single_line"
+    }
+  ]
+}

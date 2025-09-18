@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-2xl text-center">
+    <h1 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-4">Generate Monthly Bills</h1>
+    
+    <p class="text-gray-600 my-6">This process will find all customers with new meter readings for <strong>{{ month }}, {{ year }}</strong>, calculate their bill amounts, and send them an email notification.</p>
+
+    <div class="bg-indigo-50 border-l-4 border-indigo-500 text-indigo-800 p-4 rounded-md mb-8">
+        <p class="font-bold">There are currently <span class="text-2xl">{{ pending_count }}</span> new bills ready to be generated.</p>
+    </div>
+    
+    <form method="POST" action="{{ url_for('generate_bills') }}" onsubmit="return confirm('Are you sure you want to generate {{ pending_count }} bills and send email alerts? This action cannot be undone.');">
+        <div class="flex items-center justify-center space-x-4 mt-8">
+            <a href="{{ url_for('admin_dashboard') }}" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-6 rounded focus:outline-none focus:shadow-outline">
+                Cancel
+            </a>
+            {% if pending_count > 0 %}
+            <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded focus:outline-none focus:shadow-outline">
+                Generate Bills & Send Emails
+            </button>
+            {% else %}
+            <button type="submit" class="bg-gray-400 text-white font-bold py-3 px-6 rounded focus:outline-none focus:shadow-outline" disabled>
+                No Bills to Generate
+            </button>
+            {% endif %}
+        </div>
+    </form>
+</div>
+{% endblock %}

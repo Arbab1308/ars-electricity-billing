@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARS Electricity Billing System - Training Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    .container { max-width: 900px; }
+    .lead { color: #334155; }
+    .section-title { border-bottom: 2px solid #E2E8F0; padding-bottom: .25rem; margin-bottom: .75rem; }
+    .badge { background-color: #EEF2FF; color: #3730A3; border-radius: .375rem; padding: .125rem .5rem; font-size: .75rem; }
+</style>
+</head>
+
+<body class="bg-slate-50">
+  <main class="container mx-auto px-4 py-8">
+    <!-- Cover Pages -->
+    <section class="bg-white shadow rounded-lg p-8 mb-8">
+      <div class="text-center">
+        <h1 class="text-3xl font-bold text-slate-800">Industrial Training Report</h1>
+        <p class="lead mt-1">Advanced Electricity Billing Management System</p>
+        <p class="mt-2 text-slate-600">Submitted by</p>
+        <p class="text-lg font-semibold">ARBAB RIFFAT SHAHNAWAZ</p>
+        <p class="text-slate-600">Roll No: 300111323010</p>
+        <p class="text-slate-600">Department: Computer Science and Technology • Branch: CSE (AI)</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <div class="border rounded-lg p-4">
+            <h3 class="font-semibold mb-2">Cover Page 1 • Bhilai Institute of Technology, Durg</h3>
+            <div class="h-48 bg-slate-100 border border-dashed rounded flex items-center justify-center text-slate-400">
+              Place BIT Cover Page Image Here
+            </div>
+          </div>
+          <div class="border rounded-lg p-4">
+            <h3 class="font-semibold mb-2">Cover Page 2 • CSPDCL (Energy Infotech Center)</h3>
+            <div class="h-48 bg-slate-100 border border-dashed rounded flex items-center justify-center text-slate-400">
+              Place CSPDCL Cover Page Image Here
+            </div>
+          </div>
+        </div>
+        <div class="mt-4">
+          <span class="badge">Python Flask</span>
+          <span class="badge">MySQL</span>
+          <span class="badge">OpenCV + Tesseract OCR</span>
+          <span class="badge">Tailwind CSS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inner Pages: Certificate, Declaration, Acknowledgement -->
+    <section id="inner-pages" class="bg-white shadow rounded-lg p-8 mb-8">
+      <h2 class="section-title text-2xl font-semibold text-slate-800">Inner Pages</h2>
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-xl font-semibold">a) Certificate by Company/Industry</h3>
+          <div class="mt-2 h-60 bg-slate-100 border border-dashed rounded flex items-center justify-center text-slate-400">
+            Place Certificate Photo Here
+          </div>
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold">b) Declaration by Student</h3>
+          <p class="text-slate-700 mt-2">I, <strong>ARBAB RIFFAT SHAHNAWAZ</strong> (Roll: 300111323010), hereby declare that this vocational training report titled <strong>"Advanced Electricity Billing Management System"</strong> is an authentic record of my work carried out during July–August 2025 at the Energy Infotech Center (CSPDCL), Raipur. The work presented herein has not been submitted to any other institution for the award of any degree/diploma.</p>
+          <div class="mt-4 text-slate-600">Signature: __________________ &nbsp;&nbsp; Date: ____________</div>
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold">c) Acknowledgement</h3>
+          <p class="text-slate-700 mt-2">I express my sincere gratitude to <strong>Mr. YOGENDRA SAO</strong>, Assistant Engineer (Training In-charge), for his constant guidance and support. I also thank the <strong>Energy Infotech Center (CSPDCL)</strong> for the opportunity, and <strong>BIT Durg</strong> for facilitating the training. Finally, I acknowledge the support of peers and the developer community.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abstract -->
+    <section id="abstract" class="bg-white shadow rounded-lg p-8 mb-8">
+      <h2 class="section-title text-2xl font-semibold text-slate-800">3. Abstract</h2>
+      <p class="text-slate-700">This project transforms a basic CLI-based electricity billing script into a modern, multi-user, web-based management system built with Flask and MySQL. It includes role-based dashboards (Admin, Bill Generation, Bill Delivery, Customer), real-time bill calculation with configurable tariff slabs, OCR-powered meter reading using OpenCV + Tesseract, alerting, CSV import/export, and a responsive UI using Tailwind CSS. The solution is secure, scalable, and designed for production readiness.</p>
+    </section>
+
+    <!-- Table of Contents -->
+    <section id="toc" class="bg-white shadow rounded-lg p-8 mb-8">
+      <h2 class="section-title text-2xl font-semibold text-slate-800">4. Table of Contents</h2>
+      <ol class="list-decimal pl-6 text-slate-700 space-y-1">
+        <li><a href="#cover" class="text-indigo-600">Cover Pages</a></li>
+        <li><a href="#inner-pages" class="text-indigo-600">Inner Pages</a></li>
+        <li><a href="#abstract" class="text-indigo-600">Abstract</a></li>
+        <li><a href="#tables" class="text-indigo-600">List of Tables</a></li>
+        <li><a href="#figures" class="text-indigo-600">List of Figures</a></li>
+        <li><a href="#abbrev" class="text-indigo-600">Abbreviations and Nomenclature</a></li>
+        <li><a href="#chapters" class="text-indigo-600">Chapters I–V</a></li>
+        <li><a href="#references" class="text-indigo-600">References</a></li>
+        <li><a href="#appendices" class="text-indigo-600">Appendices</a></li>
+      </ol>
+    </section>
+
+    <!-- Lists -->
+    <section id="tables" class="bg-white shadow rounded-lg p-8 mb-8">
+      <h2 class="section-title text-2xl font-semibold text-slate-800">5. List of Tables</h2>
+      <table class="w-full text-left text-slate-700 border">
+        <thead class="bg-slate-100">
+          <tr>
+            <th class="p-2 border">Table No.</th>
+            <th class="p-2 border">Title</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="p-2 border">1</td>
+            <td class="p-2 border">Technology Stack Used in the Project</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="figures" class="bg-white shadow rounded-lg p-8 mb-8">
+      <h2 class="section-title text-2xl font-semibold text-slate-800">6. List of Figures</h2>
+      <table class="w-full text-left text-slate-700 border">
+        <thead class="bg-slate-100">
+          <tr>
+            <th class="p-2 border">Figure No.</th>
+            <th class="p-2 border">Title</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="p-2 border">1</td>
+            <td class="p-2 border">Customer Dashboard Interface (Placeholder below)</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">2</td>
+            <td class="p-2 border">Bill Estimator Tool (Placeholder below)</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">3</td>
+            <td class="p-2 border">Payment History with Status Indicators (Placeholder below)</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">4</td>
+            <td class="p-2 border">Admin User Management (Placeholder below)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+        <div class="h-48 bg-slate-100 border border-dashed rounded flex items-center justify-center text-slate-400">Screenshot Placeholder 1</div>
+        <div class="h-48 bg-slate-100 border border-dashed rounded flex items-center justify-center text-slate-400">Screenshot Placeholder 2</div>
+        <div class="h-48 bg-slate-100 border border-dashed rounded flex items-center justify-center text-slate-400">Screenshot Placeholder 3</div>
+        <div class="h-48 bg-slate-100 border border-dashed rounded flex items-center justify-center text-slate-400">Screenshot Placeholder 4</div>
+      </div>
+    </section>
+
+    <!-- Abbreviations -->
+    <section id="abbrev" class="bg-white shadow rounded-lg p-8 mb-8">
+      <h2 class="section-title text-2xl font-semibold text-slate-800">7. Abbreviations and Nomenclature</h2>
+      <ul class="list-disc pl-6 text-slate-700">
+        <li><strong>OCR:</strong> Optical Character Recognition</li>
+        <li><strong>UI/UX:</strong> User Interface / User Experience</li>
+        <li><strong>API:</strong> Application Programming Interface</li>
+        <li><strong>CSV:</strong> Comma-Separated Values</li>
+      </ul>
+    </section>
+
+    <!-- Chapters -->
+    <section id="chapters" class="bg-white shadow rounded-lg p-8 mb-8 space-y-8">
+      <div>
+        <h2 class="section-title text-2xl font-semibold text-slate-800">8.I Introduction</h2>
+        <p class="text-slate-700">Overview of the entire report and system goals; summary of architecture, stack, and outcomes.</p>
+      </div>
+      <div>
+        <h2 class="section-title text-2xl font-semibold text-slate-800">8.II Formal Training Provided (if applicable)</h2>
+        <ul class="list-disc pl-6 text-slate-700">
+          <li>Session-wise brief of any classroom training and its relevance.</li>
+          <li>Key takeaways mapped to project needs.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="section-title text-2xl font-semibold text-slate-800">8.III Industrial Training</h2>
+        <h3 class="text-lg font-semibold mt-2">Objectives</h3>
+        <ul class="list-disc pl-6 text-slate-700">
+          <li>Modernize legacy CLI billing workflow into a web system.</li>
+          <li>Introduce OCR for meter reading and role-based operations.</li>
+        </ul>
+        <h3 class="text-lg font-semibold mt-2">Tools &amp; Technology Used</h3>
+        <p class="text-slate-700">Python (Flask), MySQL, OpenCV + Tesseract, Tailwind CSS.</p>
+        <h3 class="text-lg font-semibold mt-2">Techniques Studied in Different Departments</h3>
+        <p class="text-slate-700">System design, DB schema design, OCR processing, UI engineering.</p>
+        <h3 class="text-lg font-semibold mt-2">Software &amp; Tools Used</h3>
+        <p class="text-slate-700">VS Code, MySQL Workbench/CLI, Browser DevTools, Git, Virtualenv.</p>
+        <h3 class="text-lg font-semibold mt-2">Highlights of Training Exposure (Area, Scope)</h3>
+        <p class="text-slate-700">End-to-end productization, from backend to UI, with testing and deployment readiness.</p>
+      </div>
+      <div>
+        <h2 class="section-title text-2xl font-semibold text-slate-800">8.IV Problem Identification / Case Study (Discussions)</h2>
+        <p class="text-slate-700">Customer experience and operational efficiency improved by dashboards, alerts, and automation.</p>
+      </div>
+      <div>
+        <h2 class="section-title text-2xl font-semibold text-slate-800">8.V Recommendations</h2>
+        <ul class="list-disc pl-6 text-slate-700">
+          <li>Integrate production payment gateway (Razorpay/Stripe).</li>
+          <li>Mobile apps (Android/iOS) for customers/operators.</li>
+          <li>Analytics and ML forecasting modules for admins.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- References -->
+    <section id="references" class="bg-white shadow rounded-lg p-8 mb-8">
+      <h2 class="section-title text-2xl font-semibold text-slate-800">9. References</h2>
+      <ul class="list-disc pl-6 text-slate-700">
+        <li>Flask Documentation: https://flask.palletsprojects.com/</li>
+        <li>MySQL Documentation: https://dev.mysql.com/doc/</li>
+        <li>Tailwind CSS: https://tailwindcss.com/docs</li>
+        <li>OpenCV Documentation: https://docs.opencv.org/</li>
+        <li>Tesseract OCR: https://github.com/tesseract-ocr/tesseract</li>
+      </ul>
+    </section>
+
+    <!-- Appendices -->
+    <section id="appendices" class="bg-white shadow rounded-lg p-8 mb-8">
+      <h2 class="section-title text-2xl font-semibold text-slate-800">10. Appendices</h2>
+      <h3 class="text-lg font-semibold">i. Data Sheets (if any)</h3>
+      <div class="h-40 bg-slate-100 border border-dashed rounded flex items-center justify-center text-slate-400 mb-4">
+        Attach Datasheets Here
+      </div>
+      <h3 class="text-lg font-semibold">ii. Snapshots (if any)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+        <div class="h-48 bg-slate-100 border border-dashed rounded flex items-center justify-center text-slate-400">Screenshot Placeholder A</div>
+        <div class="h-48 bg-slate-100 border border-dashed rounded flex items-center justify-center text-slate-400">Screenshot Placeholder B</div>
+      </div>
+    </section>
+
+    <footer class="text-center text-slate-500 mt-10">
+      <p>Session: 2025-2026 • Report prepared by ARBAB RIFFAT SHAHNAWAZ (Roll: 300111323010)</p>
+    </footer>
+  </main>
+
+<p class=MsoTitle><span lang=EN-AU style='mso-ansi-language:EN-AU'>An
+Industrial Training Report On</span></p>
+
+<p class=MsoTitle><span lang=EN-AU style='font-size:24.0pt;letter-spacing:
+0pt;mso-font-kerning:0pt;mso-ansi-language:EN-AU'>Advanced Electricity Billing
+Management System</span></p>
+
+<p class=MsoNormal align=center style='text-align:center'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>(PROJECT: Photospot
+billing web page)</span></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>PYTHON FLASK WEB DEVELOPMENT, DATABASE DESIGN (MYSQL), AND GOOGLE CLOUD
+VISION AI</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>AT</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>ENERGY INFOTECH CENTER (EITC)</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>OF</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>CHHATTISGARH STATE POWER DISTRIBUTION COMPANY LTD, RAIPUR</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>(A GOVT. OF
+CHHATTISGARH UNDERTAKING)</span></p>
+
+<p class=MsoNormal align=center style='text-align:center'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'></span></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>(FROM July 2025 TO August 2025)</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>UNDER THE VALUABLE GUIDANCE OF TRAINING IN CHARGE</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>YOGENDRA SAO, ASSISTANT ENGINEER</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>***</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>-- SUBMITTED BY --</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>ARBAB RIFFAT SHAHNAWAZ</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>B.Tech
+(CSE-AI), 5th Semester</span></p>
+
+<p class=MsoNormal align=center style='text-align:center'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>BIT, Durg
+(Chhattisgarh)</span></p>
+
+<p class=MsoNormal style='page-break-before:always'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'><o:p>&nbsp;</o:p></span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'></span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>A Report on</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:16.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>Vocational Training</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Submitted to</span></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:14.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>BHILAI INSTITUTE OF TECHNOLOGY, DURG</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>An Autonomous Institute</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Affiliated
+to</span></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>CHHATTISGARH SWAMI VIVEKANAND TECHNICAL UNIVERSITY, BHILAI</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>in partial
+fulfillment of</span></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>Bachelor of Technology</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>in</span></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:14.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>Computer Science and Technology</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>By</span></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>ARBAB RIFFAT SHAHNAWAZ</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>(Roll No: 300111323010)</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>Under the Guidance of</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>YOGENDRA SAO</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Department
+of Computer Science and Technology</span></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>Bhilai Institute of Technology, Durg</span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>Session: 2025-2026</span></b></p>
+
+<p class=MsoNormal style='page-break-before:always'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>CERTIFICATE BY COMPANY/INDUSTRY</span></b></p>
+
+<p class=MsoNormal><span lang=EN-AU style='mso-ansi-language:EN-AU'></span></p>
+
+<p class=MsoNormal style='page-break-before:always'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>DECLARATION BY STUDENT</span></b></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>I, ARBAB RIFFAT SHAHNAWAZ, hereby declare that the
+work presented in this vocational training report on the “Advanced Electricity
+Billing Management System” is an authentic record of my own work. This training
+was carried out from July 2025 to August 2025 at the Energy Infotech Center (EITC)
+of Chhattisgarh State Power Distribution Company Ltd. (CSPDCL), Raipur.</span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>The information and results presented in this report
+are based on the project I completed and have not been submitted to any other
+institution for the award of any other degree or diploma.</span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>______________________</span></p>
+
+<p class=MsoNormal><b style='mso-bidi-font-weight:normal'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>ARBAB RIFFAT
+SHAHNAWAZ</span></b></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>Roll No: 300111323010</span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>B.Tech (CSE-AI), 5th Semester</span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>BIT, Durg (Chhattisgarh)</span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>Date: [Date of Submission]</span></p>
+
+<p class=MsoNormal style='page-break-before:always'><b style='mso-bidi-font-weight:
+normal'><span lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:
+EN-AU'>ACKNOWLEDGEMENT</span></b></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>We would like to express our sincere gratitude to our
+industrial training in-charge, YOGENDRA SAO (Assistant Engineer), for his
+invaluable guidance, constant supervision, and unwavering support throughout
+the duration of our project. His insightful feedback and encouragement were
+instrumental in the successful completion of our work.</span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>We are also deeply grateful to the Energy Infotech
+Center (EITC) of Chhattisgarh State Power Distribution Company Ltd. (CSPDCL),
+Raipur, for providing us with the excellent opportunity to undertake this
+industrial vocational training. The exposure to a professional environment and
+real-world challenges has been an enriching experience.</span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>We would like to extend our sincere thanks to the
+Training and Placement Cells of Bhilai Institute of Technology, Durg for
+granting us the requisite permissions and formal approvals to undertake this
+project as part of our academic curriculum.</span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>Finally, we would like to thank our friends,
+colleagues, and the vast online developer community for their support and for
+the resources that were indispensable to our learning and problem-solving
+process.</span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>______________________</span></p>
+
+<p class=MsoNormal><b style='mso-bidi-font-weight:normal'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>ARBAB RIFFAT
+SHAHNAWAZ</span></b></p>
+
+<p class=MsoNormal style='page-break-before:always'><h1><span lang=EN-AU
+style='mso-ansi-language:EN-AU'>Abstract</span></h1>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>The management of electricity billing has
+traditionally been a labor-intensive process, often relying on manual data
+entry and limited customer interaction. This project addresses these
+limitations by designing and developing a modern, full-stack Advanced
+Electricity Billing Management System. The system transforms a basic
+command-line application into a comprehensive, multi-user web portal with a
+rich feature set for administrators, department operators, and end-user
+customers.</span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>The backend is built with Python using the Flask
+micro-framework, connected to a MySQL database for robust data management. The
+frontend is developed using HTML5, CSS3, and Tailwind CSS, creating a
+responsive, aesthetically pleasing, and intuitive user interface.</span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>The project implements a tiered feature architecture.
+Tier 1 establishes the core functionality, including distinct dashboards for
+Admins and Customers, complete user management, automated email alerts for new
+bills, and detailed payment history. Tier 2 introduces innovative, value-added
+features such as an AI-powered consumption anomaly detection system to alert
+users of unusual usage, a gamified &quot;Green Points&quot; system to reward
+energy conservation, and a &quot;What-If&quot; Bill Estimator for proactive
+financial planning. The capstone Tier 3 feature integrates Google Cloud Vision
+AI to enable customers to upload a photo of their electricity meter, from which
+the system automatically performs Optical Character Recognition (OCR) to extract
+the reading, demonstrating a cutting-edge, real-world application of AI in the
+utility sector.</span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>The final system is a secure, scalable, and
+user-centric platform that significantly enhances operational efficiency for
+the utility provider and dramatically improves the service experience for the
+consumer.</span></p>
+
+<p class=MsoNormal style='page-break-before:always'><h1><span lang=EN-AU
+style='mso-ansi-language:EN-AU'>Table of Contents</span></h1>
+
+<p class=MsoToc1><span lang=EN-AU style='mso-ansi-language:EN-AU'>Abstract<span
+style='mso-tab-count:1 dotted'>. </span></span></p>
+
+<p class=MsoToc1><span lang=EN-AU style='mso-ansi-language:EN-AU'>List of Tables<span
+style='mso-tab-count:1 dotted'>. </span></span></p>
+
+<p class=MsoToc1><span lang=EN-AU style='mso-ansi-language:EN-AU'>List of
+Figures<span style='mso-tab-count:1 dotted'>. </span></span></p>
+
+<p class=MsoToc1><span lang=EN-AU style='mso-ansi-language:EN-AU'>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Introduction</span></p>
+
+<p class=MsoToc2><span lang=EN-AU style='mso-ansi-language:EN-AU'>1.1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>Project Overview</span></p>
+
+<p class=MsoToc2><span lang=EN-AU style='mso-ansi-language:EN-AU'>1.2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>Existing System Limitations</span></p>
+
+<p class=MsoToc2><span lang=EN-AU style='mso-ansi-language:EN-AU'>1.3.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>Proposed System</span></p>
+
+<p class=MsoToc2><span lang=EN-AU style='mso-ansi-language:EN-AU'>1.4.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>Objectives</span></p>
+
+<p class=MsoToc1><span lang=EN-AU style='mso-ansi-language:EN-AU'>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Industrial
+Training</span></p>
+
+<p class=MsoToc2><span lang=EN-AU style='mso-ansi-language:EN-AU'>2.1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>Objectives</span></p>
+
+<p class=MsoToc2><span lang=EN-AU style='mso-ansi-language:EN-AU'>2.2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>Tools &amp; Technology Used</span></p>
+
+<p class=MsoToc2><span lang=EN-AU style='mso-ansi-language:EN-AU'>2.3.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>Techniques Studied in Different
+Departments</span></p>
+
+<p class=MsoToc2><span lang=EN-AU style='mso-ansi-language:EN-AU'>2.4.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>Software &amp; Tools Used</span></p>
+
+<p class=MsoToc2><span lang=EN-AU style='mso-ansi-language:EN-AU'>2.5.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>Highlights of Training
+Exposure (Area, Scope)</span></p>
+
+<p class=MsoToc1><span lang=EN-AU style='mso-ansi-language:EN-AU'>3.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Problem
+Identification/Case study (Discussions)</span></p>
+
+<p class=MsoToc2><span lang=EN-AU style='mso-ansi-language:EN-AU'>3.1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>The Need for Modernization</span></p>
+
+<p class=MsoToc2><span lang=EN-AU style='mso-ansi-language:EN-AU'>3.2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>Case Study 1: The Customer
+Experience</span></p>
+
+<p class=MsoToc2><span lang=EN-AU style='mso-ansi-language:EN-AU'>3.3.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>Case Study 2: Operational
+Efficiency</span></p>
+
+<p class=MsoToc1><span lang=EN-AU style='mso-ansi-language:EN-AU'>4.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Recommendations</span></p>
+
+<p class=MsoToc1><span lang=EN-AU style='mso-ansi-language:EN-AU'>5.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>References</span></p>
+
+<p class=MsoToc1><span lang=EN-AU style='mso-ansi-language:EN-AU'>6.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Appendices</span></p>
+
+<p class=MsoToc2><span lang=EN-AU style='mso-ansi-language:EN-AU'>6.1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>Snapshots</span></p>
+
+<p class=MsoNormal style='page-break-before:always'><h1><span lang=EN-AU
+style='mso-ansi-language:EN-AU'>List of Tables</span></h1>
+
+<table class=MsoTableGrid border=1 cellspacing=0 cellpadding=0
+ style='border-collapse:collapse;border:none;mso-border-alt:solid windowtext .5pt;
+ mso-yfti-tbllook:1184;mso-padding-alt:0in 5.4pt 0in 5.4pt'>
+ <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><b
+  style='mso-bidi-font-weight:normal'><span lang=EN-AU style='font-size:12.0pt;
+  mso-ansi-language:EN-AU'>Table No.</span></b></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border:solid windowtext 1.0pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;mso-border-alt:
+  solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><b
+  style='mso-bidi-font-weight:normal'><span lang=EN-AU style='font-size:12.0pt;
+  mso-ansi-language:EN-AU'>Table Title</span></b></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:1;mso-yfti-lastrow:yes'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>1</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Technology Stack
+  Used in the Project</span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span lang=EN-AU style='mso-ansi-language:EN-AU'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='page-break-before:always'><h1><span lang=EN-AU
+style='mso-ansi-language:EN-AU'>List of Figures</span></h1>
+
+<table class=MsoTableGrid border=1 cellspacing=0 cellpadding=0
+ style='border-collapse:collapse;border:none;mso-border-alt:solid windowtext .5pt;
+ mso-yfti-tbllook:1184;mso-padding-alt:0in 5.4pt 0in 5.4pt'>
+ <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><b
+  style='mso-bidi-font-weight:normal'><span lang=EN-AU style='font-size:12.0pt;
+  mso-ansi-language:EN-AU'>Figure No.</span></b></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border:solid windowtext 1.0pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;mso-border-alt:
+  solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><b
+  style='mso-bidi-font-weight:normal'><span lang=EN-AU style='font-size:12.0pt;
+  mso-ansi-language:EN-AU'>Figure Title</span></b></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:1'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>1</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Polished
+  Customer Dashboard Interface</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:2'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>2</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>&quot;What-If&quot;
+  Bill Estimator Tool</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:3'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>3</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Detailed Payment
+  History with Status Indicators</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:4;mso-yfti-lastrow:yes'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>4</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Admin Dashboard
+  for User Management</span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span lang=EN-AU style='mso-ansi-language:EN-AU'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='page-break-before:always'><h1><span lang=EN-AU
+style='mso-ansi-language:EN-AU'>Abbreviations and Nomenclature</span></h1>
+
+<table class=MsoTableGrid border=1 cellspacing=0 cellpadding=0
+ style='border-collapse:collapse;border:none;mso-border-alt:solid windowtext .5pt;
+ mso-yfti-tbllook:1184;mso-padding-alt:0in 5.4pt 0in 5.4pt'>
+ <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><b
+  style='mso-bidi-font-weight:normal'><span lang=EN-AU style='font-size:12.0pt;
+  mso-ansi-language:EN-AU'>Abbreviation</span></b></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border:solid windowtext 1.0pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;mso-border-alt:
+  solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><b
+  style='mso-bidi-font-weight:normal'><span lang=EN-AU style='font-size:12.0pt;
+  mso-ansi-language:EN-AU'>Full Form</span></b></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:1'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>AI</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Artificial
+  Intelligence</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:2'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>API</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Application
+  Programming Interface</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:3'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>CLI</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Command-Line
+  Interface</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:4'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>CSPDCL</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Chhattisgarh
+  State Power Distribution Company Ltd.</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:5'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>CSS</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Cascading Style
+  Sheets</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:6'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>CSV</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Comma-Separated
+  Values</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:7'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>EITC</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Energy Infotech
+  Center</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:8'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>HTML</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>HyperText Markup
+  Language</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:9'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>OCR</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Optical
+  Character Recognition</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:10'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>UI</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>User Interface</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:11;mso-yfti-lastrow:yes'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>UX</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>User Experience</span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span lang=EN-AU style='mso-ansi-language:EN-AU'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='page-break-before:always'><h1><span lang=EN-AU
+style='mso-ansi-language:EN-AU'>Chapter 1: Introduction</span></h1>
+
+<h2><span lang=EN-AU style='mso-ansi-language:EN-AU'>1.1 Project Overview</span></h2>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>This report details the design, development, and
+implementation of the &quot;Advanced Electricity Billing Management
+System,&quot; a comprehensive web application designed to modernize the process
+of electricity billing and customer management for a utility provider like
+CSPDCL.</span></p>
+
+<h2><span lang=EN-AU style='mso-ansi-language:EN-AU'>1.2 Existing System
+Limitations</span></h2>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>The project began as a simple command-line interface
+(CLI) application. This initial system, while functional for basic
+calculations, suffered from severe limitations:</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Lack
+of Accessibility:</span></b><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'> Required technical knowledge to
+operate and was inaccessible to customers.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Inefficient
+Workflow:</span></b><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'> All operations, including user creation and bill
+generation, were manual.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Poor
+User Experience:</span></b><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'> A text-based interface is
+unintuitive and provides no visual feedback or data visualization.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>No
+Advanced Features:</span></b><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'> Lacked modern functionalities like
+online payments, alerts, or analytics.</span></p>
+
+<h2><span lang=EN-AU style='mso-ansi-language:EN-AU'>1.3 Proposed System</span></h2>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>The proposed system is a full-stack web application
+that addresses all the limitations of the original system. It provides a
+secure, role-based platform for different user types:</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Administrators:</span></b><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>
+Have full control over the system, including user management, data import, and
+oversight of all operations.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Department
+Operators:</span></b><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'> Have specific roles (e.g., Bill Generation, Bill
+Delivery) with access to relevant dashboards and functionalities.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Customers:</span></b><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>
+Have a dedicated, secure portal to view their bills, track their consumption
+history, manage their profile, pay bills, and use innovative tools.</span></p>
+
+<h2><span lang=EN-AU style='mso-ansi-language:EN-AU'>1.4 Objectives</span></h2>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'>To transform a CLI application into a
+robust, multi-user web portal.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'>To design and implement a secure
+database using MySQL.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'>To develop a backend API using Python
+and Flask.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'>To create a modern, responsive, and
+intuitive frontend using HTML, CSS, and Tailwind CSS.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'>To implement a tiered feature set,
+including core functionalities, innovative customer-centric tools, and
+advanced AI integration.</span></p>
+
+<p class=MsoNormal style='page-break-before:always'><h1><span lang=EN-AU
+style='mso-ansi-language:EN-AU'>Chapter 2: Industrial Training</span></h1>
+
+<h2><span lang=EN-AU style='mso-ansi-language:EN-AU'>2.1 Objectives</span></h2>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'>To study the practical challenges of
+billing and customer management in the power distribution sector.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'>To implement a full-stack web
+application using modern technologies to solve these challenges.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'>To develop a modular, scalable, and
+secure system with role-based access for different user types.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'>To integrate advanced features, including
+AI-powered OCR, to enhance the system's capabilities.</span></p>
+
+<h2><span lang=EN-AU style='mso-ansi-language:EN-AU'>2.2 Tools &amp;
+Technology Used</span></h2>
+
+<table class=MsoTableGrid border=1 cellspacing=0 cellpadding=0
+ style='border-collapse:collapse;border:none;mso-border-alt:solid windowtext .5pt;
+ mso-yfti-tbllook:1184;mso-padding-alt:0in 5.4pt 0in 5.4pt'>
+ <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><b
+  style='mso-bidi-font-weight:normal'><span lang=EN-AU style='font-size:12.0pt;
+  mso-ansi-language:EN-AU'>Category</span></b></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border:solid windowtext 1.0pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;mso-border-alt:
+  solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><b
+  style='mso-bidi-font-weight:normal'><span lang=EN-AU style='font-size:12.0pt;
+  mso-ansi-language:EN-AU'>Technology/Tool</span></b></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:1'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Backend</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Python 3.13,
+  Flask Framework, MySQL Connector</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:2'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Database</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>MySQL</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:3'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Frontend</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>HTML5, CSS3,
+  Tailwind CSS, JavaScript</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:4'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>AI Integration</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Google Cloud
+  Vision API</span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:5;mso-yfti-lastrow:yes'>
+  <td width=156 valign=top style='width:1.625in;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Development
+  Environment</span></p>
+  </td>
+  <td width=468 valign=top style='width:4.875in;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span
+  lang=EN-AU style='font-size:12.0pt;mso-ansi-language:EN-AU'>Visual Studio
+  Code, Python Virtual Environment (venv), Git</span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'><o:p>&nbsp;</o:p></span></p>
+
+<h2><span lang=EN-AU style='mso-ansi-language:EN-AU'>2.3 Techniques Studied in
+Different Departments</span></h2>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>The project followed a structured development
+lifecycle within the Energy Infotech Center (EITC):</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>System
+Design:</span></b><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'> Architecting the database schema, designing the RESTful
+API endpoints, and wireframing the user interface for all user roles.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Implementation:</span></b><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>
+Developing the backend logic in Python/Flask and building the responsive
+frontend components with HTML and Tailwind CSS.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Data
+Analysis &amp; AI Integration:</span></b><span lang=EN-AU style='font-size:
+12.0pt;line-height:107%;mso-ansi-language:EN-AU'> Implementing the logic for
+consumption anomaly detection and integrating the Google Cloud Vision API for
+the OCR feature.</span></p>
+
+<h2><span lang=EN-AU style='mso-ansi-language:EN-AU'>2.4 Software &amp; Tools
+Used</span></h2>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Code
+Editor:</span></b><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'> Visual Studio Code</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Database
+Management:</span></b><span lang=EN-AU style='font-size:12.0pt;line-height:
+107%;mso-ansi-language:EN-AU'> MySQL Workbench, MySQL Command Line Client</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Version
+Control:</span></b><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'> Git</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>API
+Platform:</span></b><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'> Google Cloud Platform (for Vision AI)</span></p>
+
+<h2><span lang=EN-AU style='mso-ansi-language:EN-AU'>2.5 Highlights of Training
+Exposure (Area, Scope)</span></h2>
+
+<p class=MsoNormal><b style='mso-bidi-font-weight:normal'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Area:</span></b><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>
+The training provided direct exposure to the full software development life
+cycle, from initial requirements gathering to the deployment of a full-stack
+web application. It covered the intersection of backend development, frontend
+design, database management, and cloud-based AI services.</span></p>
+
+<p class=MsoNormal><b style='mso-bidi-font-weight:normal'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Scope:</span></b><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>
+The project's scope was comprehensive, evolving from a simple utility script
+into a feature-rich, multi-faceted platform. It provided hands-on experience in
+solving tangible, real-world problems in the utility sector with modern, in-demand
+technologies.</span></p>
+
+<p class=MsoNormal style='page-break-before:always'><h1><span lang=EN-AU
+style='mso-ansi-language:EN-AU'>Chapter 3: Problem Identification/Case study
+(Discussions)</span></h1>
+
+<h2><span lang=EN-AU style='mso-ansi-language:EN-AU'>3.1 The Need for
+Modernization</span></h2>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>The primary problem identified was the inefficiency
+and poor user experience of traditional, non-digitized billing systems. This
+leads to high operational costs for the utility provider and a frustrating,
+opaque experience for the customer. Our web portal directly solves this by
+providing a single, centralized platform for all billing-related activities.</span></p>
+
+<h2><span lang=EN-AU style='mso-ansi-language:EN-AU'>3.2 Case Study 1: The
+Customer Experience</span></h2>
+
+<p class=MsoNormal><b style='mso-bidi-font-weight:normal'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Before:</span></b><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'> A
+customer is passive. They wait for a paper bill to arrive, have no easy way to
+track their historical usage, and must go to a physical location to pay.</span></p>
+
+<p class=MsoNormal><b style='mso-bidi-font-weight:normal'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>After:</span></b><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>
+The customer is empowered. They can log in anytime to a visually rich
+dashboard, analyze their consumption patterns on a chart, receive an instant
+email alert when their bill is ready, get warnings about high usage, and pay
+their bill with a single click.</span></p>
+
+<h2><span lang=EN-AU style='mso-ansi-language:EN-AU'>3.3 Case Study 2:
+Operational Efficiency</span></h2>
+
+<p class=MsoNormal><b style='mso-bidi-font-weight:normal'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Before:</span></b><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>
+An administrator or operator must use a complex, text-based system to manually
+create new users and generate bills one by one. Data import is prone to human
+error.</span></p>
+
+<p class=MsoNormal><b style='mso-bidi-font-weight:normal'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>After:</span></b><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>
+The Admin has a clean, web-based interface for managing all users. New
+customer data for an entire region can be imported from a single CSV file in
+seconds. The AI-powered meter reading approval system creates a streamlined
+workflow for processing customer-submitted readings.</span></p>
+
+<p class=MsoNormal style='page-break-before:always'><h1><span lang=EN-AU
+style='mso-ansi-language:EN-AU'>Chapter 4: Recommendations</span></h1>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>While the current system is robust, it has
+significant potential for future enhancements:</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Full
+Payment Gateway Integration:</span></b><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'> Implement a production-ready
+payment gateway like Razorpay or Stripe to handle real transactions.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Mobile
+Application:</span></b><span lang=EN-AU style='font-size:12.0pt;line-height:
+107%;mso-ansi-language:EN-AU'> Develop native iOS and Android applications for
+an even better customer experience.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Advanced
+AI Forecasting:</span></b><span lang=EN-AU style='font-size:12.0pt;line-height:
+107%;mso-ansi-language:EN-AU'> Implement a machine learning model on the admin
+dashboard to forecast future energy load based on historical data.</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Data
+Analytics &amp; Reporting:</span></b><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'> Build a comprehensive reporting
+module for admins to generate insights on revenue, consumption trends, and
+user engagement.</span></p>
+
+<p class=MsoNormal style='page-break-before:always'><h1><span lang=EN-AU
+style='mso-ansi-language:EN-AU'>Chapter 5: References</span></h1>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'>Flask Web Development Documentation:
+https://flask.palletsprojects.com/</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'>MySQL Documentation:
+https://dev.mysql.com/doc/</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'>Tailwind CSS Documentation:
+https://tailwindcss.com/docs</span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-AU style='font-size:12.0pt;line-height:107%;font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:
+EN-AU'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-AU style='font-size:12.0pt;
+line-height:107%;mso-ansi-language:EN-AU'>Google Cloud Vision AI
+Documentation: https://cloud.google.com/vision/docs</span></p>
+
+<p class=MsoNormal style='page-break-before:always'><h1><span lang=EN-AU
+style='mso-ansi-language:EN-AU'>Chapter 6: Appendices</span></h1>
+
+<h2><span lang=EN-AU style='mso-ansi-language:EN-AU'>6.1 Snapshots</span></h2>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>This section contains screenshots of the final,
+polished user interface of the Advanced Electricity Billing Management System.</span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal><b style='mso-bidi-font-weight:normal'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Figure 1:
+Polished Customer Dashboard Interface</span></b></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>[INSERT SCREENSHOT OF THE FINAL CUSTOMER DASHBOARD
+HERE]</span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal><b style='mso-bidi-font-weight:normal'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Figure 2:
+&quot;What-If&quot; Bill Estimator Tool</span></b></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>[INSERT SCREENSHOT OF THE BILL ESTIMATOR PAGE HERE]</span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal><b style='mso-bidi-font-weight:normal'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Figure 3:
+Detailed Payment History with Status Indicators</span></b></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>[INSERT SCREENSHOT OF THE PAYMENT HISTORY PAGE HERE]</span></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal><b style='mso-bidi-font-weight:normal'><span lang=EN-AU
+style='font-size:12.0pt;line-height:107%;mso-ansi-language:EN-AU'>Figure 4:
+Admin Dashboard for User Management</span></b></p>
+
+<p class=MsoNormal><span lang=EN-AU style='font-size:12.0pt;line-height:107%;
+mso-ansi-language:EN-AU'>[INSERT SCREENSHOT OF THE ADMIN'S 'DELETE USER' PAGE
+HERE]</span></p>
+
+  
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    <div class="bg-white p-8 rounded-xl shadow-lg">
+        <h1 class="text-2xl font-bold text-slate-800 border-b pb-4">Bill Delivery Dashboard</h1>
+        <p class="mt-4 text-slate-600">Welcome, {{ session.username }}! This dashboard shows all customers with a generated bill for the current month, ready for delivery notification.</p>
+
+
+{% if high_alerts %}
+  <div class="space-y-2 mb-6">
+    {% for alert in high_alerts %}
+    <div class="p-4 bg-red-50 border-l-4 border-red-500 text-red-800 rounded">
+      {{ alert.message }}
+    </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+        <div class="mt-6 overflow-x-auto">
+            <table class="min-w-full">
+                <thead class="bg-slate-50">
+                    <tr>
+                        <th class="py-2 px-4 text-left text-xs font-semibold text-slate-500 uppercase">Customer Name</th>
+                        <th class="py-2 px-4 text-left text-xs font-semibold text-slate-500 uppercase">Consumer No.</th>
+                        <th class="py-2 px-4 text-right text-xs font-semibold text-slate-500 uppercase">Bill Amount</th>
+                        <th class="py-2 px-4 text-center text-xs font-semibold text-slate-500 uppercase">Email</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                    {% for bill in bills %}
+                    <tr>
+                        <td class="py-3 px-4 whitespace-nowrap font-medium text-slate-800">{{ bill.consumername }}</td>
+                        <td class="py-3 px-4 whitespace-nowrap text-slate-600">{{ bill.consumerno }}</td>
+                        <td class="py-3 px-4 whitespace-nowrap text-right font-semibold text-slate-800">₹{{ "%.2f"|format(bill.amountgen) }}</td>
+                        <td class="py-3 px-4 whitespace-nowrap text-center text-slate-600">{{ bill.email }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="py-4 text-center text-slate-500">No generated bills found for the current month.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

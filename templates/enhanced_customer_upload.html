@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Meter Reading Upload - Customer Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .upload-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .manual-entry-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .ocr-result {
+            background: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .error-result {
+            background: #f8f9fa;
+            border-left: 4px solid #dc3545;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .method-badge {
+            font-size: 0.8rem;
+            padding: 0.25rem 0.5rem;
+        }
+        
+        .toggle-section {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-floating > label {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .form-floating > .form-control {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        .form-floating > .form-control:focus {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.5);
+            color: white;
+        }
+        
+        .form-floating > .form-control::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .form-floating > .form-select {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        .form-floating > .form-select:focus {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.5);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">
+                    <i class="fas fa-bolt text-warning me-2"></i>
+                    Enhanced Meter Reading Upload
+                </h1>
+                
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show">
+                            {{ message|safe }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                {% endwith %}
+                
+                <!-- Previous Reading Info -->
+                {% if last_bill %}
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="fas fa-history text-info me-2"></i>
+                                    Previous Reading Info
+                                </h5>
+                                <p class="mb-1"><strong>Last Reading:</strong> {{ last_bill.current_reading }} kWh</p>
+                                <p class="mb-1"><strong>Tariff Category:</strong> {{ last_bill.tariff_category or 'Domestic' }}</p>
+                                <p class="mb-0"><strong>Consumer Number:</strong> {{ session.consumerno }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% if extracted and new_bill %}
+                    <div class="col-md-6">
+                        <div class="card border-success">
+                            <div class="card-body">
+                                <h5 class="card-title text-success">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    Current Bill Calculation
+                                </h5>
+                                <p class="mb-1"><strong>Current Reading:</strong> {{ extracted }} kWh</p>
+                                <p class="mb-1"><strong>Units Consumed:</strong> {{ units_consumed }} kWh</p>
+                                <p class="mb-0"><strong>Amount Generated:</strong> ₹{{ "%.2f"|format(new_bill) }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+                <!-- OCR Upload Section -->
+                <div class="upload-section toggle-section" onclick="toggleSection('ocr')">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h3><i class="fas fa-camera me-2"></i>🚀 Smart OCR Upload</h3>
+                        <i class="fas fa-chevron-down" id="ocr-chevron"></i>
+                    </div>
+                    <p class="mb-3">Upload your meter image for automatic reading extraction using our advanced AI system</p>
+                    
+                    <div id="ocr-section" class="mt-3">
+                        <form method="POST" enctype="multipart/form-data" id="ocrForm">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="mb-3">
+                                        <label for="image" class="form-label">
+                                            <i class="fas fa-image me-2"></i>Select Meter Image
+                                        </label>
+                                        <input type="file" class="form-control" id="image" name="image" 
+                                               accept="image/*" required>
+                                        <div class="form-text text-white-50">
+                                            Supported formats: JPG, JPEG, PNG, BMP, TIFF (Max: 10MB)
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 d-flex align-items-end">
+                                    <button type="submit" class="btn btn-light btn-lg w-100" id="ocrSubmitBtn">
+                                        <i class="fas fa-robot me-2"></i>Extract with AI
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Image Preview -->
+                            <div id="imagePreview" class="mt-3" style="display: none;">
+                                <img id="previewImg" class="img-fluid rounded" style="max-height: 300px;">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Manual Entry Section -->
+                <div class="manual-entry-section toggle-section" onclick="toggleSection('manual')">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h3><i class="fas fa-edit me-2"></i>✍️ Manual Entry</h3>
+                        <i class="fas fa-chevron-down" id="manual-chevron"></i>
+                    </div>
+                    <p class="mb-3">Enter meter reading details manually with date and connection type options</p>
+                    
+                    <div id="manual-section" class="mt-3" style="display: none;">
+                        <form method="POST" id="manualForm">
+                            <input type="hidden" name="manual_entry" value="true">
+                            
+                            <div class="row">
+                                <!-- Reading Input -->
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input type="number" class="form-control" id="manual_current_reading" 
+                                               name="manual_current_reading" step="0.01" min="{{ previous_reading }}" 
+                                               placeholder="Enter current reading" required>
+                                        <label for="manual_current_reading">
+                                            <i class="fas fa-tachometer-alt me-2"></i>Current Reading (kWh)
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Tariff Category -->
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <select class="form-select" id="tariff_category" name="tariff_category" required>
+                                            {% for category in tariff_categories %}
+                                            <option value="{{ category }}" {% if category == 'Domestic' %}selected{% endif %}>
+                                                {{ category }}
+                                            </option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="tariff_category">
+                                            <i class="fas fa-tag me-2"></i>Tariff Category
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <!-- Bill Date -->
+                                <div class="col-md-4">
+                                    <div class="form-floating mb-3">
+                                        <select class="form-select" id="bill_day" name="bill_day" required>
+                                            {% for day in range(1, 32) %}
+                                            <option value="{{ day }}" {% if day == current_date.day %}selected{% endif %}>
+                                                {{ day }}
+                                            </option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="bill_day">
+                                            <i class="fas fa-calendar-day me-2"></i>Day
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <div class="form-floating mb-3">
+                                        <select class="form-select" id="bill_month" name="bill_month" required>
+                                            {% for month in months %}
+                                            <option value="{{ month }}" {% if month == current_date.strftime('%B') %}selected{% endif %}>
+                                                {{ month }}
+                                            </option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="bill_month">
+                                            <i class="fas fa-calendar-alt me-2"></i>Month
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <div class="form-floating mb-3">
+                                        <select class="form-select" id="bill_year" name="bill_year" required>
+                                            {% for year in range(current_date.year - 1, current_date.year + 2) %}
+                                            <option value="{{ year }}" {% if year == current_date.year %}selected{% endif %}>
+                                                {{ year }}
+                                            </option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="bill_year">
+                                            <i class="fas fa-calendar me-2"></i>Year
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <!-- Connection Type -->
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <select class="form-select" id="connection_type" name="connection_type" required>
+                                            {% for conn_type in connection_types %}
+                                            <option value="{{ conn_type }}" {% if conn_type == 'Active' %}selected{% endif %}>
+                                                {{ conn_type }}
+                                            </option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="connection_type">
+                                            <i class="fas fa-plug me-2"></i>Connection Status
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex align-items-end">
+                                    <button type="submit" class="btn btn-light btn-lg w-100">
+                                        <i class="fas fa-save me-2"></i>Submit Manual Entry
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- OCR Results Display -->
+                {% if ocr_result %}
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5>
+                            <i class="fas fa-robot text-primary me-2"></i>
+                            OCR Processing Results
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% if ocr_result.success %}
+                        <div class="ocr-result">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h6><i class="fas fa-check-circle text-success me-2"></i>Extraction Successful</h6>
+                                    <p class="mb-1"><strong>Reading:</strong> {{ ocr_result.reading }} kWh</p>
+                                    <p class="mb-1"><strong>Confidence:</strong> {{ ocr_result.confidence }}%</p>
+                                    <p class="mb-1"><strong>Processing Time:</strong> {{ "%.2f"|format(ocr_result.processing_time) }}s</p>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <span class="badge bg-primary method-badge">
+                                        {% if ocr_result.method == 'fast_smart_ocr' %}🚀 Fast OCR{% else %}🔄 OpenCV{% endif %}
+                                    </span>
+                                    {% if ocr_result.get('fallback_used') %}
+                                    <br><span class="badge bg-warning method-badge mt-1">Fallback Used</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            {% if ocr_result.get('candidates') %}
+                            <hr>
+                            <h6>Alternative Readings:</h6>
+                            {% for candidate in ocr_result.candidates[:5] %}
+                                <span class="badge bg-secondary me-2">{{ candidate }}</span>
+                            {% endfor %}
+                            {% endif %}
+                        </div>
+                        {% else %}
+                        <div class="error-result">
+                            <h6><i class="fas fa-exclamation-triangle text-danger me-2"></i>Extraction Failed</h6>
+                            <p class="mb-0">{{ ocr_result.get('error', 'Unknown error occurred') }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Error Display -->
+                {% if error %}
+                <div class="alert alert-warning mt-3">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    {{ error }}
+                </div>
+                {% endif %}
+                
+                <!-- Navigation -->
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <a href="{{ url_for('customer_dashboard') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                        </a>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <button type="button" class="btn btn-info" onclick="showHelp()">
+                            <i class="fas fa-question-circle me-2"></i>Help
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Help Modal -->
+    <div class="modal fade" id="helpModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-question-circle me-2"></i>How to Use Enhanced Meter Reading Upload
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="accordion" id="helpAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#smartOCR">
+                                    🚀 Smart OCR Upload
+                                </button>
+                            </h2>
+                            <div id="smartOCR" class="accordion-collapse collapse show">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>Take a clear, well-lit photo of your electricity meter</li>
+                                        <li>Ensure the reading numbers are clearly visible</li>
+                                        <li>Avoid shadows, reflections, or blurry images</li>
+                                        <li>Our AI will extract the reading automatically in seconds</li>
+                                        <li>The system uses both Fast Smart OCR and fallback OpenCV for accuracy</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#manualEntry">
+                                    ✍️ Manual Entry
+                                </button>
+                            </h2>
+                            <div id="manualEntry" class="accordion-collapse collapse">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li><strong>Current Reading:</strong> Enter the current meter reading in kWh</li>
+                                        <li><strong>Tariff Category:</strong> Select your connection type (Domestic, Agricultural, Commercial, Industrial)</li>
+                                        <li><strong>Date:</strong> Choose the bill date (Day/Month/Year)</li>
+                                        <li><strong>Connection Status:</strong> Select your connection status</li>
+                                        <li>All fields are validated to ensure accurate billing</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tips">
+                                    💡 Tips & Best Practices
+                                </button>
+                            </h2>
+                            <div id="tips" class="accordion-collapse collapse">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>OCR works best with high-resolution, clear images</li>
+                                        <li>Use manual entry if OCR fails or for verification</li>
+                                        <li>Check that current reading is higher than previous reading</li>
+                                        <li>Agricultural connections have subsidized rates</li>
+                                        <li>Contact support if you encounter any issues</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Toggle sections
+        function toggleSection(section) {
+            const sectionDiv = document.getElementById(section + '-section');
+            const chevron = document.getElementById(section + '-chevron');
+            
+            if (sectionDiv.style.display === 'none' || sectionDiv.style.display === '') {
+                sectionDiv.style.display = 'block';
+                chevron.className = 'fas fa-chevron-up';
+                
+                // Hide other section
+                const otherSection = section === 'ocr' ? 'manual' : 'ocr';
+                document.getElementById(otherSection + '-section').style.display = 'none';
+                document.getElementById(otherSection + '-chevron').className = 'fas fa-chevron-down';
+            } else {
+                sectionDiv.style.display = 'none';
+                chevron.className = 'fas fa-chevron-down';
+            }
+        }
+        
+        // Image preview
+        document.getElementById('image').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('previewImg').src = e.target.result;
+                    document.getElementById('imagePreview').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Form submission with loading states
+        document.getElementById('ocrForm').addEventListener('submit', function() {
+            const btn = document.getElementById('ocrSubmitBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+            btn.disabled = true;
+        });
+        
+        // Show help modal
+        function showHelp() {
+            new bootstrap.Modal(document.getElementById('helpModal')).show();
+        }
+        
+        // Auto-expand OCR section on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('ocr-section').style.display = 'block';
+            document.getElementById('ocr-chevron').className = 'fas fa-chevron-up';
+        });
+        
+        // Calculate units consumed in real-time for manual entry
+        document.getElementById('manual_current_reading').addEventListener('input', function() {
+            const currentReading = parseFloat(this.value) || 0;
+            const previousReading = {{ previous_reading or 0 }};
+            const unitsConsumed = Math.max(0, currentReading - previousReading);
+            
+            if (currentReading > 0) {
+                // You can add a units consumed display here if needed
+                console.log('Units to be consumed:', unitsConsumed);
+            }
+        });
+    </script>
+</body>
+</html>

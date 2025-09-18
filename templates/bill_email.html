@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+        .container { max-width: 600px; margin: 20px auto; background-color: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .header { background-color: #4f46e5; color: #ffffff; padding: 10px 20px; border-radius: 8px 8px 0 0; text-align: center; }
+        .header h1 { margin: 0; }
+        .content { padding: 20px; }
+        .content h2 { color: #333; }
+        .bill-details { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .bill-details th, .bill-details td { padding: 12px; border-bottom: 1px solid #dddddd; text-align: left; }
+        .bill-details th { background-color: #f9f9f9; }
+        .total { font-weight: bold; font-size: 1.2em; color: #4f46e5; }
+        .footer { text-align: center; font-size: 0.9em; color: #777; margin-top: 20px; }
+        .button { display: inline-block; background-color: #22c55e; color: #ffffff; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Your New Electricity Bill is Ready</h1>
+        </div>
+        <div class="content">
+            <h2>Hello, {{ customer.consumername }}!</h2>
+            <p>Your electricity bill for the period of <strong>{{ customer.month }}, {{ customer.year }}</strong> has been generated. Please find the summary below.</p>
+            
+            <table class="bill-details">
+                <tr>
+                    <th>Consumer Number</th>
+                    <td>{{ customer.consumerno }}</td>
+                </tr>
+                <tr>
+                    <th>Units Consumed</th>
+                    <td>{{ customer.unit_consumed }} kWh</td>
+                </tr>
+                <tr>
+                    <th class="total">Total Amount Due</th>
+                    <td class="total">₹{{ "%.2f"|format(bill_amount) }}</td>
+                </tr>
+            </table>
+
+            <p style="text-align:center;">
+                <a href="#" class="button">View Full Bill & Pay Now</a>
+            </p>
+
+            <p>Thank you for being a valued customer.</p>
+            <p>Sincerely,<br>The ARS Billing Team</p>
+        </div>
+        <div class="footer">
+            <p>&copy; 2025 ARS Billing. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

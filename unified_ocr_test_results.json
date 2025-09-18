@@ -1,0 +1,1125 @@
+{
+  "individual_results": [
+    {
+      "image_path": "test_images\\priya_sharma\\analog_meter_16650.jpg",
+      "comparison": {
+        "image_path": "test_images\\priya_sharma\\analog_meter_16650.jpg",
+        "fast_smart_ocr": {
+          "success": false,
+          "reading": null,
+          "confidence": 0,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.28,
+          "raw_text": "0 7\n9 1\n8 7\n7 3.\n0\n2\n800100300 2",
+          "candidates": [],
+          "fallback_used": false,
+          "error": "No valid meter reading detected"
+        },
+        "opencv_extractor": {
+          "success": true,
+          "reading": 6650,
+          "confidence": 85,
+          "method": "opencv_extractor",
+          "processing_time": 0.62,
+          "raw_text": "0\n9 1\n7\n7 3\n6650\n0\n800100300 2 2 I\n\\ 0 /\n\n9 1\n~B a7\na7 3~\n\nA6650\n\nMETER-+PRO\nLoc Theo\nConsumer: 800100300 |",
+          "candidates": [
+            6650,
+            6650,
+            6650,
+            6650
+          ],
+          "fallback_used": true
+        },
+        "speed_improvement": null,
+        "both_successful": false,
+        "readings_match": false
+      },
+      "unified_result": {
+        "success": true,
+        "reading": 6650,
+        "confidence": 85,
+        "method": "opencv_extractor",
+        "processing_time": 0.8,
+        "raw_text": "0\n9 1\n7\n7 3\n6650\n0\n800100300 2 2 I\n\\ 0 /\n\n9 1\n~B a7\na7 3~\n\nA6650\n\nMETER-+PRO\nLoc Theo\nConsumer: 800100300 |",
+        "candidates": [
+          6650,
+          6650,
+          6650,
+          6650
+        ],
+        "fallback_used": true,
+        "fast_ocr_result": {
+          "success": false,
+          "reading": null,
+          "confidence": 0,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.2,
+          "raw_text": "0 7\n9 1\n8 7\n7 3.\n0\n2\n800100300 2",
+          "candidates": [],
+          "fallback_used": false,
+          "error": "No valid meter reading detected"
+        }
+      }
+    },
+    {
+      "image_path": "test_images\\priya_sharma\\analog_meter_16700.jpg",
+      "comparison": {
+        "image_path": "test_images\\priya_sharma\\analog_meter_16700.jpg",
+        "fast_smart_ocr": {
+          "success": false,
+          "reading": null,
+          "confidence": 0,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.2,
+          "raw_text": "0 7\n9 1\n8 7\n7 3.\n0\n2\n800100300 2",
+          "candidates": [],
+          "fallback_used": false,
+          "error": "No valid meter reading detected"
+        },
+        "opencv_extractor": {
+          "success": true,
+          "reading": 6700,
+          "confidence": 85,
+          "method": "opencv_extractor",
+          "processing_time": 0.64,
+          "raw_text": "0\n9 1\n7\n7 3\n6700\n0\n800100300 2 2 I\n\\ 0 /\n\n9 1\n~B a7\na7 3~\n\ni600\n\nMETER-+PRO\nLoc Theo\nConsumer: 800100300 |",
+          "candidates": [
+            6700,
+            6700,
+            6700,
+            600
+          ],
+          "fallback_used": true
+        },
+        "speed_improvement": null,
+        "both_successful": false,
+        "readings_match": false
+      },
+      "unified_result": {
+        "success": true,
+        "reading": 6700,
+        "confidence": 85,
+        "method": "opencv_extractor",
+        "processing_time": 0.79,
+        "raw_text": "0\n9 1\n7\n7 3\n6700\n0\n800100300 2 2 I\n\\ 0 /\n\n9 1\n~B a7\na7 3~\n\ni600\n\nMETER-+PRO\nLoc Theo\nConsumer: 800100300 |",
+        "candidates": [
+          6700,
+          6700,
+          6700,
+          600
+        ],
+        "fallback_used": true,
+        "fast_ocr_result": {
+          "success": false,
+          "reading": null,
+          "confidence": 0,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.19,
+          "raw_text": "0 7\n9 1\n8 7\n7 3.\n0\n2\n800100300 2",
+          "candidates": [],
+          "fallback_used": false,
+          "error": "No valid meter reading detected"
+        }
+      }
+    },
+    {
+      "image_path": "test_images\\priya_sharma\\analog_meter_16750.jpg",
+      "comparison": {
+        "image_path": "test_images\\priya_sharma\\analog_meter_16750.jpg",
+        "fast_smart_ocr": {
+          "success": false,
+          "reading": null,
+          "confidence": 0,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.21,
+          "raw_text": "0 7\n9 1\n8 7\n7 3.\n0\n2\n800100300 2",
+          "candidates": [],
+          "fallback_used": false,
+          "error": "No valid meter reading detected"
+        },
+        "opencv_extractor": {
+          "success": false,
+          "reading": null,
+          "confidence": 0,
+          "method": "opencv_extractor",
+          "processing_time": 0.61,
+          "raw_text": "0\n9 1\n7\n7 3\n0\n800100300 2 2 I\n\\ 0 /\n\n9 1\n~B a7\na7 3~\n\nMETER-+PRO\nLoc Theo\nConsumer: 800100300 |",
+          "candidates": [],
+          "fallback_used": true,
+          "error": "No valid meter reading found in image"
+        },
+        "speed_improvement": null,
+        "both_successful": false,
+        "readings_match": false
+      },
+      "unified_result": {
+        "success": false,
+        "reading": null,
+        "confidence": 0,
+        "method": "opencv_extractor",
+        "processing_time": 0.79,
+        "raw_text": "0\n9 1\n7\n7 3\n0\n800100300 2 2 I\n\\ 0 /\n\n9 1\n~B a7\na7 3~\n\nMETER-+PRO\nLoc Theo\nConsumer: 800100300 |",
+        "candidates": [],
+        "fallback_used": true,
+        "error": "No valid meter reading found in image",
+        "fast_ocr_result": {
+          "success": false,
+          "reading": null,
+          "confidence": 0,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.2,
+          "raw_text": "0 7\n9 1\n8 7\n7 3.\n0\n2\n800100300 2",
+          "candidates": [],
+          "fallback_used": false,
+          "error": "No valid meter reading detected"
+        }
+      }
+    },
+    {
+      "image_path": "test_images\\priya_sharma\\bill_document_16650.jpg",
+      "comparison": {
+        "image_path": "test_images\\priya_sharma\\bill_document_16650.jpg",
+        "fast_smart_ocr": {
+          "success": true,
+          "reading": 16650,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.33,
+          "raw_text": "800100300\n456,\n16650\n16600\n50\n.350\n20250917\n20250917",
+          "candidates": [
+            16650,
+            16600,
+            16650,
+            16600,
+            456,
+            350,
+            16650,
+            16600,
+            456,
+            350
+          ],
+          "fallback_used": false
+        },
+        "opencv_extractor": {
+          "success": true,
+          "reading": 16650,
+          "confidence": 85,
+          "method": "opencv_extractor",
+          "processing_time": 0.82,
+          "raw_text": "800100300\n456,\n16650\n16600\n50\n.350\n20250917\n20250917 IEC TRICIN@BOARD\nCUSTOMER DETAILS\nName: Priya Sharma\nConsumer No: 800100300\nAddress: 456 Business Street, Mumbai\nMETER READING\nCurrent Reading: 16650 kWh\nPrevious Reading: 16600 kWh\nUnits Consumed: 50 kWh\n\nTOTAL AMOUNT: Rs. 350\nBill Date: 2025-09-17\nBue Date: 2025-09-17 =",
+          "candidates": [
+            16650,
+            16600,
+            16650,
+            16600,
+            2025,
+            2025,
+            456,
+            16650,
+            16600,
+            350,
+            456,
+            16650,
+            16600,
+            350,
+            2025,
+            2025,
+            456,
+            16650,
+            16600,
+            350,
+            456,
+            16650,
+            16600,
+            350,
+            2025,
+            2025
+          ],
+          "fallback_used": true
+        },
+        "speed_improvement": 0.49,
+        "both_successful": true,
+        "readings_match": true
+      },
+      "unified_result": {
+        "success": true,
+        "reading": 16650,
+        "confidence": 90,
+        "method": "fast_smart_ocr",
+        "processing_time": 0.29,
+        "raw_text": "800100300\n456,\n16650\n16600\n50\n.350\n20250917\n20250917",
+        "candidates": [
+          16650,
+          16600,
+          16650,
+          16600,
+          456,
+          350,
+          16650,
+          16600,
+          456,
+          350
+        ],
+        "fallback_used": false
+      }
+    },
+    {
+      "image_path": "test_images\\priya_sharma\\bill_document_16700.jpg",
+      "comparison": {
+        "image_path": "test_images\\priya_sharma\\bill_document_16700.jpg",
+        "fast_smart_ocr": {
+          "success": true,
+          "reading": 16700,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.33,
+          "raw_text": "800100300\n456,\n16700\n16650\n50\n.370\n20250917\n20250917",
+          "candidates": [
+            16700,
+            16650,
+            16700,
+            16650,
+            456,
+            370,
+            16700,
+            16650,
+            456,
+            370
+          ],
+          "fallback_used": false
+        },
+        "opencv_extractor": {
+          "success": true,
+          "reading": 16700,
+          "confidence": 85,
+          "method": "opencv_extractor",
+          "processing_time": 0.88,
+          "raw_text": "800100300\n456,\n16700\n16650\n50\n.370\n20250917\n20250917 IEC TRICIN@BOARD\nCUSTOMER DETAILS\nName: Priya Sharma\nConsumer No: 800100300\nAddress: 456 Business Street, Mumbai\nMETER READING\nCurrent Reading: 16700 kWh\nPrevious Reading: 16650 kWh\nUnits Consumed: 50 kWh\n\nTOTAL AMOUNT: Rs. 370\nBill Date: 2025-09-17\nBue Date: 2025-09-17 =",
+          "candidates": [
+            16700,
+            16650,
+            16700,
+            16650,
+            2025,
+            2025,
+            456,
+            16700,
+            16650,
+            370,
+            456,
+            16700,
+            16650,
+            370,
+            2025,
+            2025,
+            456,
+            16700,
+            16650,
+            370,
+            456,
+            16700,
+            16650,
+            370,
+            2025,
+            2025
+          ],
+          "fallback_used": true
+        },
+        "speed_improvement": 0.55,
+        "both_successful": true,
+        "readings_match": true
+      },
+      "unified_result": {
+        "success": true,
+        "reading": 16700,
+        "confidence": 90,
+        "method": "fast_smart_ocr",
+        "processing_time": 0.3,
+        "raw_text": "800100300\n456,\n16700\n16650\n50\n.370\n20250917\n20250917",
+        "candidates": [
+          16700,
+          16650,
+          16700,
+          16650,
+          456,
+          370,
+          16700,
+          16650,
+          456,
+          370
+        ],
+        "fallback_used": false
+      }
+    },
+    {
+      "image_path": "test_images\\priya_sharma\\bill_document_16750.jpg",
+      "comparison": {
+        "image_path": "test_images\\priya_sharma\\bill_document_16750.jpg",
+        "fast_smart_ocr": {
+          "success": true,
+          "reading": 16750,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.33,
+          "raw_text": "800100300\n456,\n16750\n16700\n50\n.395\n20250917\n20250917",
+          "candidates": [
+            16750,
+            16700,
+            16750,
+            16700,
+            456,
+            395,
+            16750,
+            16700,
+            456,
+            395
+          ],
+          "fallback_used": false
+        },
+        "opencv_extractor": {
+          "success": true,
+          "reading": 16750,
+          "confidence": 85,
+          "method": "opencv_extractor",
+          "processing_time": 0.86,
+          "raw_text": "800100300\n456,\n16750\n16700\n50\n.395\n20250917\n20250917 IEC TRICIN@BOARD\nCUSTOMER DETAILS\nName: Priya Sharma\nConsumer No: 800100300\nAddress: 456 Business Street, Mumbai\nMETER READING\nCurrent Reading: 16750 kWh\nPrevious Reading: 16700 kWh\nUnits Consumed: 50 kWh\n\nTOTAL AMOUNT: Rs. 395\nBill Date: 2025-09-17\nBue Date: 2025-09-17 =",
+          "candidates": [
+            16750,
+            16700,
+            16750,
+            16700,
+            2025,
+            2025,
+            456,
+            16750,
+            16700,
+            395,
+            456,
+            16750,
+            16700,
+            395,
+            2025,
+            2025,
+            456,
+            16750,
+            16700,
+            395,
+            456,
+            16750,
+            16700,
+            395,
+            2025,
+            2025
+          ],
+          "fallback_used": true
+        },
+        "speed_improvement": 0.53,
+        "both_successful": true,
+        "readings_match": true
+      },
+      "unified_result": {
+        "success": true,
+        "reading": 16750,
+        "confidence": 90,
+        "method": "fast_smart_ocr",
+        "processing_time": 0.31,
+        "raw_text": "800100300\n456,\n16750\n16700\n50\n.395\n20250917\n20250917",
+        "candidates": [
+          16750,
+          16700,
+          16750,
+          16700,
+          456,
+          395,
+          16750,
+          16700,
+          456,
+          395
+        ],
+        "fallback_used": false
+      }
+    },
+    {
+      "image_path": "test_images\\priya_sharma\\meter_reading_16650.jpg",
+      "comparison": {
+        "image_path": "test_images\\priya_sharma\\meter_reading_16650.jpg",
+        "fast_smart_ocr": {
+          "success": true,
+          "reading": 55505,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.35,
+          "raw_text": "2000\n8105020250917\n55505 122115\n\n3",
+          "candidates": [
+            55505,
+            2000,
+            122115,
+            55505,
+            2000,
+            122115,
+            55505,
+            2000,
+            122115
+          ],
+          "fallback_used": false
+        },
+        "opencv_extractor": {
+          "success": true,
+          "reading": 20005,
+          "confidence": 85,
+          "method": "opencv_extractor",
+          "processing_time": 0.93,
+          "raw_text": "20005\n, 1 00\n1200100300202509212..1.\n,55503...1221213 | [))-OIGITAL METER DM=2000 5]\n, | & is Beas POS z00] ope\n\nSa Oe ; ;\n\u201c1\u00b0 Lconcumer Ho:200100300' peter 2025-09-12..1. |\n-{ Meter No: 55503 --w*. Time: 12:21:13 - of =",
+          "candidates": [
+            20005,
+            55503,
+            2000,
+            2025,
+            55503,
+            20005,
+            55503,
+            2000,
+            2025,
+            55503,
+            20005,
+            55503,
+            2000,
+            2025,
+            55503
+          ],
+          "fallback_used": true
+        },
+        "speed_improvement": 0.58,
+        "both_successful": true,
+        "readings_match": false
+      },
+      "unified_result": {
+        "success": true,
+        "reading": 55505,
+        "confidence": 90,
+        "method": "fast_smart_ocr",
+        "processing_time": 0.31,
+        "raw_text": "2000\n8105020250917\n55505 122115\n\n3",
+        "candidates": [
+          55505,
+          2000,
+          122115,
+          55505,
+          2000,
+          122115,
+          55505,
+          2000,
+          122115
+        ],
+        "fallback_used": false
+      }
+    },
+    {
+      "image_path": "test_images\\priya_sharma\\meter_reading_16700.jpg",
+      "comparison": {
+        "image_path": "test_images\\priya_sharma\\meter_reading_16700.jpg",
+        "fast_smart_ocr": {
+          "success": true,
+          "reading": 55503,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.33,
+          "raw_text": "1\n,2000\n10020250917\n55503 1224213\n58",
+          "candidates": [
+            55503,
+            2000,
+            55503,
+            2000,
+            55503,
+            2000
+          ],
+          "fallback_used": false
+        },
+        "opencv_extractor": {
+          "success": true,
+          "reading": 122115,
+          "confidence": 85,
+          "method": "opencv_extractor",
+          "processing_time": 1.01,
+          "raw_text": ".2000.\n.\n.\n\n. . 4 .\n4 8 .\n.200100200.20250917..\n\n53503 1221152.\n. , 7 7 \u201c: DIGITAL\u2019METER.DM=2000 es\nop SA ne repel Ee fom |. |\n. S Kaus a oi ee: aT Tae :\n\n: . rr MAH Sad Phar Aa ey breccia A $4 .\n4 i eo 8 oo .\n+] +] Consumer Nor 200100200. Dete: 2025-09-17. f- | -\n\neT Msver No: 53503 Hime: 122115 2.\na . Oran | oom, oe ~ a 7 = - =|",
+          "candidates": [
+            2000,
+            53503,
+            2000,
+            2025,
+            53503,
+            122115,
+            2000,
+            53503,
+            2000,
+            2025,
+            53503,
+            122115,
+            2000,
+            53503,
+            2000,
+            2025,
+            53503,
+            122115
+          ],
+          "fallback_used": true
+        },
+        "speed_improvement": 0.68,
+        "both_successful": true,
+        "readings_match": false
+      },
+      "unified_result": {
+        "success": true,
+        "reading": 55503,
+        "confidence": 90,
+        "method": "fast_smart_ocr",
+        "processing_time": 0.3,
+        "raw_text": "1\n,2000\n10020250917\n55503 1224213\n58",
+        "candidates": [
+          55503,
+          2000,
+          55503,
+          2000,
+          55503,
+          2000
+        ],
+        "fallback_used": false
+      }
+    },
+    {
+      "image_path": "test_images\\priya_sharma\\meter_reading_16750.jpg",
+      "comparison": {
+        "image_path": "test_images\\priya_sharma\\meter_reading_16750.jpg",
+        "fast_smart_ocr": {
+          "success": true,
+          "reading": 55503,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.32,
+          "raw_text": "2000\n55503 22013",
+          "candidates": [
+            55503,
+            22013,
+            2000,
+            55503,
+            22013,
+            2000,
+            55503,
+            22013,
+            2000
+          ],
+          "fallback_used": false
+        },
+        "opencv_extractor": {
+          "success": true,
+          "reading": 20007,
+          "confidence": 85,
+          "method": "opencv_extractor",
+          "processing_time": 0.88,
+          "raw_text": ".20007..\n1.300100300.20250917\n.58503 32221313 . | \u00a9 DIGITAL METER DM-2000\u00b0\u00b0 7. > fe.\nie be EA | |\n=f. | consumer Noi 300100300. Date: 2025-09-17 | - | -\n\u201ccy. f Meter No: 58503 - = -_dirmes\" 32:21:13\" qd. al",
+          "candidates": [
+            20007,
+            58503,
+            2000,
+            2025,
+            58503,
+            20007,
+            58503,
+            2000,
+            2025,
+            58503,
+            20007,
+            58503,
+            2000,
+            2025,
+            58503
+          ],
+          "fallback_used": true
+        },
+        "speed_improvement": 0.56,
+        "both_successful": true,
+        "readings_match": false
+      },
+      "unified_result": {
+        "success": true,
+        "reading": 55503,
+        "confidence": 90,
+        "method": "fast_smart_ocr",
+        "processing_time": 0.31,
+        "raw_text": "2000\n55503 22013",
+        "candidates": [
+          55503,
+          22013,
+          2000,
+          55503,
+          22013,
+          2000,
+          55503,
+          22013,
+          2000
+        ],
+        "fallback_used": false
+      }
+    },
+    {
+      "image_path": "test_images\\priya_sharma\\simple_meter_16650.jpg",
+      "comparison": {
+        "image_path": "test_images\\priya_sharma\\simple_meter_16650.jpg",
+        "fast_smart_ocr": {
+          "success": true,
+          "reading": 16650,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.26,
+          "raw_text": "16650\n800100300\n202509171229 2",
+          "candidates": [
+            16650,
+            16650,
+            16650
+          ],
+          "fallback_used": false
+        },
+        "opencv_extractor": {
+          "success": true,
+          "reading": 16650,
+          "confidence": 85,
+          "method": "opencv_extractor",
+          "processing_time": 0.64,
+          "raw_text": "16650\n800100300\n202509171229 ELECTRIC METER\n16650 wn\nConsumer: 800100300 \u2014 Priya Sharma\nDate: 2025-09-17 12:29 B=]",
+          "candidates": [
+            16650,
+            16650,
+            2025,
+            16650,
+            16650,
+            2025,
+            16650,
+            16650,
+            2025
+          ],
+          "fallback_used": true
+        },
+        "speed_improvement": 0.38,
+        "both_successful": true,
+        "readings_match": true
+      },
+      "unified_result": {
+        "success": true,
+        "reading": 16650,
+        "confidence": 90,
+        "method": "fast_smart_ocr",
+        "processing_time": 0.22,
+        "raw_text": "16650\n800100300\n202509171229 2",
+        "candidates": [
+          16650,
+          16650,
+          16650
+        ],
+        "fallback_used": false
+      }
+    },
+    {
+      "image_path": "test_images\\priya_sharma\\simple_meter_16700.jpg",
+      "comparison": {
+        "image_path": "test_images\\priya_sharma\\simple_meter_16700.jpg",
+        "fast_smart_ocr": {
+          "success": true,
+          "reading": 16700,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.25,
+          "raw_text": "16700\n800100300\n202509171229",
+          "candidates": [
+            16700,
+            16700,
+            16700
+          ],
+          "fallback_used": false
+        },
+        "opencv_extractor": {
+          "success": true,
+          "reading": 16700,
+          "confidence": 85,
+          "method": "opencv_extractor",
+          "processing_time": 0.65,
+          "raw_text": "16700\n800100300\n202509171229 ELECTRIC METER\n16700 wn\nConsumer: 800100300 \u2014 Priya Sharma\nDate: 2025-09-17 12:29 =]",
+          "candidates": [
+            16700,
+            16700,
+            2025,
+            16700,
+            16700,
+            2025,
+            16700,
+            16700,
+            2025
+          ],
+          "fallback_used": true
+        },
+        "speed_improvement": 0.4,
+        "both_successful": true,
+        "readings_match": true
+      },
+      "unified_result": {
+        "success": true,
+        "reading": 16700,
+        "confidence": 90,
+        "method": "fast_smart_ocr",
+        "processing_time": 0.23,
+        "raw_text": "16700\n800100300\n202509171229",
+        "candidates": [
+          16700,
+          16700,
+          16700
+        ],
+        "fallback_used": false
+      }
+    },
+    {
+      "image_path": "test_images\\priya_sharma\\simple_meter_16750.jpg",
+      "comparison": {
+        "image_path": "test_images\\priya_sharma\\simple_meter_16750.jpg",
+        "fast_smart_ocr": {
+          "success": true,
+          "reading": 16750,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.25,
+          "raw_text": "16750\n800100300\n202509171229",
+          "candidates": [
+            16750,
+            16750,
+            16750
+          ],
+          "fallback_used": false
+        },
+        "opencv_extractor": {
+          "success": true,
+          "reading": 16750,
+          "confidence": 85,
+          "method": "opencv_extractor",
+          "processing_time": 0.66,
+          "raw_text": "16750\n800100300\n202509171229 ELECTRIC METER\n16750 wn\nConsumer: 800100300 \u2014 Priya Sharma\nDate: 2025-09-17 12:29 E]",
+          "candidates": [
+            16750,
+            16750,
+            2025,
+            16750,
+            16750,
+            2025,
+            16750,
+            16750,
+            2025
+          ],
+          "fallback_used": true
+        },
+        "speed_improvement": 0.41,
+        "both_successful": true,
+        "readings_match": true
+      },
+      "unified_result": {
+        "success": true,
+        "reading": 16750,
+        "confidence": 90,
+        "method": "fast_smart_ocr",
+        "processing_time": 0.22,
+        "raw_text": "16750\n800100300\n202509171229",
+        "candidates": [
+          16750,
+          16750,
+          16750
+        ],
+        "fallback_used": false
+      }
+    }
+  ],
+  "batch_results": {
+    "total_images": 12,
+    "successful_extractions": 11,
+    "fast_ocr_used": 9,
+    "fallback_used": 3,
+    "total_processing_time": 5.24,
+    "average_time_per_image": 0.44,
+    "results": [
+      {
+        "image_path": "test_images\\priya_sharma\\analog_meter_16650.jpg",
+        "result": {
+          "success": true,
+          "reading": 6650,
+          "confidence": 85,
+          "method": "opencv_extractor",
+          "processing_time": 0.86,
+          "raw_text": "0\n9 1\n7\n7 3\n6650\n0\n800100300 2 2 I\n\\ 0 /\n\n9 1\n~B a7\na7 3~\n\nA6650\n\nMETER-+PRO\nLoc Theo\nConsumer: 800100300 |",
+          "candidates": [
+            6650,
+            6650,
+            6650,
+            6650
+          ],
+          "fallback_used": true,
+          "fast_ocr_result": {
+            "success": false,
+            "reading": null,
+            "confidence": 0,
+            "method": "fast_smart_ocr",
+            "processing_time": 0.22,
+            "raw_text": "0 7\n9 1\n8 7\n7 3.\n0\n2\n800100300 2",
+            "candidates": [],
+            "fallback_used": false,
+            "error": "No valid meter reading detected"
+          }
+        }
+      },
+      {
+        "image_path": "test_images\\priya_sharma\\analog_meter_16700.jpg",
+        "result": {
+          "success": true,
+          "reading": 6700,
+          "confidence": 85,
+          "method": "opencv_extractor",
+          "processing_time": 0.89,
+          "raw_text": "0\n9 1\n7\n7 3\n6700\n0\n800100300 2 2 I\n\\ 0 /\n\n9 1\n~B a7\na7 3~\n\ni600\n\nMETER-+PRO\nLoc Theo\nConsumer: 800100300 |",
+          "candidates": [
+            6700,
+            6700,
+            6700,
+            600
+          ],
+          "fallback_used": true,
+          "fast_ocr_result": {
+            "success": false,
+            "reading": null,
+            "confidence": 0,
+            "method": "fast_smart_ocr",
+            "processing_time": 0.23,
+            "raw_text": "0 7\n9 1\n8 7\n7 3.\n0\n2\n800100300 2",
+            "candidates": [],
+            "fallback_used": false,
+            "error": "No valid meter reading detected"
+          }
+        }
+      },
+      {
+        "image_path": "test_images\\priya_sharma\\analog_meter_16750.jpg",
+        "result": {
+          "success": false,
+          "reading": null,
+          "confidence": 0,
+          "method": "opencv_extractor",
+          "processing_time": 0.89,
+          "raw_text": "0\n9 1\n7\n7 3\n0\n800100300 2 2 I\n\\ 0 /\n\n9 1\n~B a7\na7 3~\n\nMETER-+PRO\nLoc Theo\nConsumer: 800100300 |",
+          "candidates": [],
+          "fallback_used": true,
+          "error": "No valid meter reading found in image",
+          "fast_ocr_result": {
+            "success": false,
+            "reading": null,
+            "confidence": 0,
+            "method": "fast_smart_ocr",
+            "processing_time": 0.22,
+            "raw_text": "0 7\n9 1\n8 7\n7 3.\n0\n2\n800100300 2",
+            "candidates": [],
+            "fallback_used": false,
+            "error": "No valid meter reading detected"
+          }
+        }
+      },
+      {
+        "image_path": "test_images\\priya_sharma\\bill_document_16650.jpg",
+        "result": {
+          "success": true,
+          "reading": 16650,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.35,
+          "raw_text": "800100300\n456,\n16650\n16600\n50\n.350\n20250917\n20250917",
+          "candidates": [
+            16650,
+            16600,
+            16650,
+            16600,
+            456,
+            350,
+            16650,
+            16600,
+            456,
+            350
+          ],
+          "fallback_used": false
+        }
+      },
+      {
+        "image_path": "test_images\\priya_sharma\\bill_document_16700.jpg",
+        "result": {
+          "success": true,
+          "reading": 16700,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.34,
+          "raw_text": "800100300\n456,\n16700\n16650\n50\n.370\n20250917\n20250917",
+          "candidates": [
+            16700,
+            16650,
+            16700,
+            16650,
+            456,
+            370,
+            16700,
+            16650,
+            456,
+            370
+          ],
+          "fallback_used": false
+        }
+      },
+      {
+        "image_path": "test_images\\priya_sharma\\bill_document_16750.jpg",
+        "result": {
+          "success": true,
+          "reading": 16750,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.33,
+          "raw_text": "800100300\n456,\n16750\n16700\n50\n.395\n20250917\n20250917",
+          "candidates": [
+            16750,
+            16700,
+            16750,
+            16700,
+            456,
+            395,
+            16750,
+            16700,
+            456,
+            395
+          ],
+          "fallback_used": false
+        }
+      },
+      {
+        "image_path": "test_images\\priya_sharma\\meter_reading_16650.jpg",
+        "result": {
+          "success": true,
+          "reading": 55505,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.31,
+          "raw_text": "2000\n8105020250917\n55505 122115\n\n3",
+          "candidates": [
+            55505,
+            2000,
+            122115,
+            55505,
+            2000,
+            122115,
+            55505,
+            2000,
+            122115
+          ],
+          "fallback_used": false
+        }
+      },
+      {
+        "image_path": "test_images\\priya_sharma\\meter_reading_16700.jpg",
+        "result": {
+          "success": true,
+          "reading": 55503,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.31,
+          "raw_text": "1\n,2000\n10020250917\n55503 1224213\n58",
+          "candidates": [
+            55503,
+            2000,
+            55503,
+            2000,
+            55503,
+            2000
+          ],
+          "fallback_used": false
+        }
+      },
+      {
+        "image_path": "test_images\\priya_sharma\\meter_reading_16750.jpg",
+        "result": {
+          "success": true,
+          "reading": 55503,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.3,
+          "raw_text": "2000\n55503 22013",
+          "candidates": [
+            55503,
+            22013,
+            2000,
+            55503,
+            22013,
+            2000,
+            55503,
+            22013,
+            2000
+          ],
+          "fallback_used": false
+        }
+      },
+      {
+        "image_path": "test_images\\priya_sharma\\simple_meter_16650.jpg",
+        "result": {
+          "success": true,
+          "reading": 16650,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.22,
+          "raw_text": "16650\n800100300\n202509171229 2",
+          "candidates": [
+            16650,
+            16650,
+            16650
+          ],
+          "fallback_used": false
+        }
+      },
+      {
+        "image_path": "test_images\\priya_sharma\\simple_meter_16700.jpg",
+        "result": {
+          "success": true,
+          "reading": 16700,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.22,
+          "raw_text": "16700\n800100300\n202509171229",
+          "candidates": [
+            16700,
+            16700,
+            16700
+          ],
+          "fallback_used": false
+        }
+      },
+      {
+        "image_path": "test_images\\priya_sharma\\simple_meter_16750.jpg",
+        "result": {
+          "success": true,
+          "reading": 16750,
+          "confidence": 90,
+          "method": "fast_smart_ocr",
+          "processing_time": 0.22,
+          "raw_text": "16750\n800100300\n202509171229",
+          "candidates": [
+            16750,
+            16750,
+            16750
+          ],
+          "fallback_used": false
+        }
+      }
+    ]
+  },
+  "summary": {
+    "total_images": 12,
+    "successful_extractions": 11,
+    "fast_ocr_used": 9,
+    "fallback_used": 3,
+    "average_processing_time": 0.4058333333333333
+  }
+}

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Receipt - {{ bill.consumerno }}</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .receipt-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .receipt-content {
+            padding: 30px;
+        }
+        .status-paid {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 25px;
+            border: 2px solid #c3e6cb;
+        }
+        .status-paid .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .receipt-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .detail-section h3 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 8px;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #6c757d;
+        }
+        .detail-value {
+            font-weight: 500;
+            color: #333;
+        }
+        .bill-summary {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        .bill-summary h3 {
+            color: #495057;
+            margin-bottom: 15px;
+        }
+        .amount-breakdown {
+            margin-bottom: 15px;
+        }
+        .total-amount {
+            border-top: 2px solid #dee2e6;
+            padding-top: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #28a745;
+        }
+        .payment-info {
+            background: #e3f2fd;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 5px solid #2196f3;
+        }
+        .payment-info h3 {
+            color: #1976d2;
+            margin-bottom: 15px;
+        }
+        .footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #dee2e6;
+            background: #f8f9fa;
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+        .qr-code {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .timestamp {
+            font-size: 0.85em;
+            color: #6c757d;
+            text-align: right;
+            margin-top: 20px;
+        }
+        @media print {
+            body { background: white; }
+            .receipt-container { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>⚡ {{ config.company_name }}</h1>
+            <p>Payment Receipt</p>
+        </div>
+
+        <!-- Content -->
+        <div class="receipt-content">
+            <!-- Payment Status -->
+            <div class="status-paid">
+                <div class="icon">✅</div>
+                <h2>Payment Successful</h2>
+                <p>Your electricity bill has been paid successfully</p>
+            </div>
+
+            <!-- Receipt Details -->
+            <div class="receipt-details">
+                <!-- Customer Information -->
+                <div class="detail-section">
+                    <h3>🏠 Customer Details</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Consumer Name:</span>
+                        <span class="detail-value">{{ bill.consumername }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Consumer No:</span>
+                        <span class="detail-value">{{ bill.consumerno }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Meter No:</span>
+                        <span class="detail-value">{{ bill.meterno }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Address:</span>
+                        <span class="detail-value">{{ bill.address or 'N/A' }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Tariff Category:</span>
+                        <span class="detail-value">{{ bill.tariff_category or 'Domestic' }}</span>
+                    </div>
+                </div>
+
+                <!-- Bill Information -->
+                <div class="detail-section">
+                    <h3>📋 Bill Information</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Bill Period:</span>
+                        <span class="detail-value">{{ bill.month }} {{ bill.year }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Previous Reading:</span>
+                        <span class="detail-value">{{ bill.previous_reading }} kWh</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Current Reading:</span>
+                        <span class="detail-value">{{ bill.current_reading }} kWh</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Units Consumed:</span>
+                        <span class="detail-value">{{ bill.unit_consumed }} kWh</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Reading Date:</span>
+                        <span class="detail-value">{{ bill.reading_date.strftime('%d %B %Y') if bill.reading_date else 'N/A' }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bill Summary -->
+            <div class="bill-summary">
+                <h3>💰 Bill Summary</h3>
+                <div class="amount-breakdown">
+                    <div class="detail-row">
+                        <span class="detail-label">Energy Charges:</span>
+                        <span class="detail-value">₹{{ "%.2f"|format((bill.amountgen - 170)) }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Fixed Charges:</span>
+                        <span class="detail-value">₹100.00</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Service Charge:</span>
+                        <span class="detail-value">₹60.00</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Meter Rent:</span>
+                        <span class="detail-value">₹10.00</span>
+                    </div>
+                </div>
+                <div class="total-amount">
+                    <div class="detail-row">
+                        <span class="detail-label">Total Amount:</span>
+                        <span class="detail-value">₹{{ "%.2f"|format(bill.amountgen) }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Information -->
+            <div class="payment-info">
+                <h3>💳 Payment Information</h3>
+                <div class="detail-row">
+                    <span class="detail-label">Payment Date:</span>
+                    <span class="detail-value">{{ bill.payment_date.strftime('%d %B %Y at %I:%M %p') if bill.payment_date else 'N/A' }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Payment Method:</span>
+                    <span class="detail-value">Online Payment (Razorpay)</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Transaction ID:</span>
+                    <span class="detail-value">{{ bill.payment_reference or 'N/A' }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Payment Status:</span>
+                    <span class="detail-value" style="color: #28a745; font-weight: bold;">✅ PAID</span>
+                </div>
+            </div>
+
+            <!-- QR Code for verification (placeholder) -->
+            <div class="qr-code">
+                <p style="font-size: 0.9em; color: #6c757d;">
+                    📱 Scan QR code for digital verification<br>
+                    <code style="background: #f8f9fa; padding: 5px 10px; border-radius: 4px;">
+                        Receipt-{{ bill.id }}-{{ bill.payment_reference[:8] if bill.payment_reference else 'PAID' }}
+                    </code>
+                </p>
+            </div>
+
+            <!-- Timestamp -->
+            <div class="timestamp">
+                Receipt generated on: {{ datetime.now().strftime('%d %B %Y at %I:%M %p') }}
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>{{ config.company_name }}</strong></p>
+            <p>📞 {{ config.support_phone }} | 📧 {{ config.support_email }}</p>
+            <p style="margin-top: 10px; font-size: 0.8em;">
+                This is a computer-generated receipt and does not require a signature.<br>
+                For any queries, please contact our customer service.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

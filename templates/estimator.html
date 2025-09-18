@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-2xl">
+    <h1 class="text-2xl font-bold text-gray-800 mb-2">"What-If" Bill Estimator</h1>
+    <p class="text-gray-600 mb-6 border-b pb-4">Estimate your monthly bill based on the daily usage of your appliances.</p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Input Form -->
+        <form method="POST" action="{{ url_for('estimator') }}">
+            <h2 class="text-lg font-semibold text-gray-700 mb-4">Enter Daily Usage (in hours):</h2>
+            <div class="space-y-4 max-h-96 overflow-y-auto pr-4">
+                {% for appliance in appliances %}
+                <div class="flex items-center justify-between">
+                    <label for="{{ appliance }}" class="text-gray-600">{{ appliance }}</label>
+                    <input type="number" step="0.1" name="{{ appliance }}" id="{{ appliance }}" class="w-24 shadow-inner appearance-none border rounded py-1 px-2 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500" value="{{ request.form[appliance] or 0 }}">
+                </div>
+                {% endfor %}
+            </div>
+            <div class="mt-6">
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105">
+                    Calculate Estimated Bill
+                </button>
+            </div>
+        </form>
+
+        <!-- Result Display -->
+        <div class="bg-gray-50 rounded-lg p-6 flex flex-col items-center justify-center">
+            {% if result %}
+                <h2 class="text-lg font-semibold text-gray-700 mb-2">Your Estimated Monthly Bill:</h2>
+                <p class="text-5xl font-bold text-indigo-600">₹{{ "%.2f"|format(result.bill) }}</p>
+                <p class="text-gray-500 mt-2">Based on an estimated consumption of {{ result.kwh }} kWh.</p>
+                <p class="text-xs text-gray-400 mt-4">*This is an estimate. Actual bill may vary.</p>
+            {% else %}
+                <svg class="h-16 w-16 text-gray-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                <h2 class="text-lg font-semibold text-gray-700">Your results will appear here.</h2>
+                <p class="text-gray-500 text-sm">Enter your appliance usage to get started.</p>
+            {% endif %}
+        </div>
+    </div>
+
+     <div class="mt-8 text-right">
+        <a href="{{ url_for('customer_dashboard') }}" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+            &larr; Back to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}

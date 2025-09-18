@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ config.company_name }} - Billing System</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Professional, abstract background image */
+            background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726a?q=80&w=2940&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        /* Custom scrollbar for a more polished look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Refined glassmorphism effect for better readability */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-slate-100">
+
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 flex-shrink-0 flex-col bg-slate-900/95 text-white hidden md:flex glass-card border-none" style="background: rgba(15, 23, 42, 0.95);">
+            <div class="h-16 flex items-center justify-center text-2xl font-bold border-b border-slate-700/50">
+                <i class="fas fa-bolt text-indigo-400 mr-2"></i> {{ config.company_short_name }} Billing
+            </div>
+            <nav class="flex-1 px-4 py-6 space-y-2">
+                {% if session.user_type == 'customer' %}
+                    <a href="{{ url_for('customer_dashboard') }}" class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700/50 transition-colors">
+                        <i class="fas fa-tachometer-alt w-6 mr-3"></i> Dashboard
+                    </a>
+                    <a href="{{ url_for('payment_history') }}" class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700/50 transition-colors">
+                        <i class="fas fa-history w-6 mr-3"></i> Payment History
+                    </a>
+                    <a href="{{ url_for('estimator') }}" class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700/50 transition-colors">
+                        <i class="fas fa-calculator w-6 mr-3"></i> Bill Estimator
+                    </a>
+                    <a href="{{ url_for('profile') }}" class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700/50 transition-colors">
+                        <i class="fas fa-user-circle w-6 mr-3"></i> My Profile
+                    </a>
+                {% elif session.user_type == 'operator' and session.branch == 'ADMIN' %}
+                     <a href="{{ url_for('admin_dashboard') }}" class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700/50 transition-colors">
+                        <i class="fas fa-shield-halved w-6 mr-3"></i> Admin Dashboard
+                    </a>
+                     <a href="{{ url_for('create_user') }}" class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700/50 transition-colors">
+                        <i class="fas fa-user-plus w-6 mr-3"></i> Create User
+                    </a>
+                     <a href="{{ url_for('delete_user') }}" class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700/50 transition-colors">
+                        <i class="fas fa-user-minus w-6 mr-3"></i> Delete User
+                    </a>
+                     <a href="{{ url_for('import_csv') }}" class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700/50 transition-colors">
+                        <i class="fas fa-file-csv w-6 mr-3"></i> Import CSV
+                    </a>
+                     <a href="{{ url_for('generate_bills') }}" class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700/50 transition-colors">
+                        <i class="fas fa-file-invoice-dollar w-6 mr-3"></i> Generate Bills
+                    </a>
+                {% endif %}
+            </nav>
+            <div class="p-4 border-t border-slate-700/50">
+                 {% if session.user_type %}
+                    <a href="{{ url_for('logout') }}" class="flex items-center w-full px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-red-500/80 transition-colors">
+                        <i class="fas fa-sign-out-alt w-6 mr-3"></i> Logout
+                    </a>
+                {% endif %}
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Top Bar -->
+            <header class="h-16 bg-white/80 backdrop-blur-md border-b border-slate-200/50 flex items-center justify-between px-6 flex-shrink-0">
+                 <button id="menu-btn" class="md:hidden text-slate-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <div class="flex items-center ml-auto">
+                    {% if session.user_type %}
+                        <span class="text-slate-600 mr-3">Welcome, <strong>{{ session.username or session.consumername }}!</strong></span>
+                    {% endif %}
+                </div>
+            </header>
+            
+            <!-- Content Area -->
+            <main class="flex-1 overflow-x-hidden overflow-y-auto p-6">
+                <!-- Flash messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="max-w-7xl mx-auto mb-6">
+                                <div class="bg-{{ 'green' if category == 'success' else ('red' if category == 'danger' else 'blue') }}-100 border-l-4 border-{{ 'green' if category == 'success' else ('red' if category == 'danger' else 'blue') }}-500 text-{{ 'green' if category == 'success' else ('red' if category == 'danger' else 'blue') }}-700 p-4 rounded-md shadow" role="alert">
+                                    <p>{{ message }}</p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                
+                <!-- Page content will be injected here -->
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu Script -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const sidebar = document.querySelector('aside');
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>

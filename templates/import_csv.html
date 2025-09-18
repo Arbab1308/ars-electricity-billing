@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-4">Import Customer Data from CSV</h1>
+    
+    <p class="text-gray-600 mb-4">Select a CSV file to upload. The file should have 11 columns in the correct order to match the customer database table.</p>
+    
+    <form method="POST" action="{{ url_for('import_csv') }}" enctype="multipart/form-data">
+        <div class="mb-4">
+            <label for="csv_file" class="block text-gray-700 text-sm font-bold mb-2">CSV File:</label>
+            <input type="file" name="csv_file" id="csv_file" required accept=".csv" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+        </div>
+
+        <div class="flex items-center justify-end space-x-4 mt-8">
+            <a href="{{ url_for('admin_dashboard') }}" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                Cancel
+            </a>
+            <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                Upload and Process
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

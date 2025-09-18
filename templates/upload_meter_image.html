@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="min-h-screen bg-gray-100 flex items-center justify-center p-6">
+  <div class="w-full max-w-lg bg-white rounded-2xl shadow-lg overflow-hidden animate-fadein">
+    
+    <!-- Header -->
+    <div class="px-8 py-6 bg-gradient-to-r from-indigo-600 to-blue-600 text-white flex items-center justify-between">
+      <h2 class="text-2xl font-bold">Upload Meter/Bill Image (AI OCR)</h2>
+      <a href="{{ url_for('admin_dashboard') }}"
+         class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300 transition">
+        ← Back to Dashboard
+      </a>
+    </div>
+
+    <!-- Body -->
+    <div class="px-8 py-6 space-y-6">
+      <!-- Single Image Upload Form -->
+      <form method="post" enctype="multipart/form-data" class="space-y-4">
+        <div>
+          <label class="block text-gray-700 font-medium">Consumer Number:</label>
+          <input type="text" name="consumerno" value="{{ consumerno or '' }}" required
+                 class="mt-1 w-full px-4 py-2 bg-gray-100 rounded border border-gray-300 focus:ring-2 focus:ring-indigo-500 transition" />
+        </div>
+        <div>
+          <label class="block text-gray-700 font-medium">Select Image (jpg/png):</label>
+          <input type="file" name="image" accept=".jpg,.jpeg,.png" required
+                 class="mt-1 w-full text-gray-700 bg-gray-100 rounded border border-gray-300 file:bg-indigo-600 file:text-white file:px-4 file:py-2 file:rounded focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" />
+        </div>
+        <button type="submit"
+                class="w-full py-3 bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-semibold rounded-lg hover:from-indigo-700 hover:to-blue-700 transition">
+          Upload & Recognize
+        </button>
+      </form>
+
+      <!-- Bulk CSV Upload Form -->
+      <hr class="border-gray-200" />
+      <div class="space-y-4">
+        <h3 class="text-lg font-semibold text-gray-800">Bulk Upload from CSV</h3>
+        <form method="post" enctype="multipart/form-data" class="space-y-2">
+          <input type="file" name="bulk_csv" accept=".csv"
+                 class="w-full text-gray-700 bg-gray-100 rounded border border-gray-300 file:bg-indigo-600 file:text-white file:px-4 file:py-2 transition" />
+          <button type="submit"
+                  class="w-full py-3 bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-semibold rounded-lg hover:from-indigo-700 hover:to-blue-700 transition">
+            Process Batch CSV
+          </button>
+          <p class="text-xs text-gray-500">CSV columns: <code>consumerno,image_filename</code> (files must exist in <code>/uploads</code>)</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes fadein { from { opacity:0; transform: translateY(15px);} to { opacity:1; transform: translateY(0);} }
+.animate-fadein { animation: fadein 0.5s ease-out; }
+</style>
+{% endblock %}

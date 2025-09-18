@@ -1,0 +1,97 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="flex items-center justify-center h-full -mt-16">
+    <div class="w-full max-w-md">
+        <!-- This outer div is for the flash message, so it appears above the login box -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="mb-4">
+                        <div class="bg-{{ 'green' if category == 'success' else ('red' if category == 'danger' else 'blue') }}-100 border-l-4 border-{{ 'green' if category == 'success' else ('red' if category == 'danger' else 'blue') }}-500 text-{{ 'green' if category == 'success' else ('red' if category == 'danger' else 'blue') }}-700 p-4 rounded-md shadow" role="alert">
+                            <p>{{ message }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="bg-white p-8 rounded-xl shadow-2xl">
+            <!-- Tab Buttons -->
+            <div class="flex border-b border-gray-200">
+                <button id="operator-tab" onclick="switchTab('operator')" class="flex-1 py-2 text-center font-semibold text-indigo-600 border-b-2 border-indigo-600 focus:outline-none">Operator Login</button>
+                <button id="customer-tab" onclick="switchTab('customer')" class="flex-1 py-2 text-center font-semibold text-gray-500 focus:outline-none">Customer Login</button>
+            </div>
+
+            <!-- Operator Login Form -->
+            <div id="operator-form">
+                <form method="POST" action="{{ url_for('login') }}" class="mt-6">
+                    <input type="hidden" name="login_type" value="operator">
+                    <div class="mb-4">
+                        <label for="dept_no" class="block text-gray-700 text-sm font-bold mb-2">Department</label>
+                        <select name="dept_no" id="dept_no" required class="shadow-inner appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="6969">ADMIN</option>
+                            <option value="145759">BILL GENERATION</option>
+                            <option value="145761">BILL DELIVERY</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label for="userid" class="block text-gray-700 text-sm font-bold mb-2">User ID</label>
+                        <input type="text" name="userid" id="userid" required class="shadow-inner appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div class="mb-6">
+                        <label for="password" class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                        <input type="password" name="password" id="password" required class="shadow-inner appearance-none border rounded w-full py-2 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg focus:outline-none focus:shadow-outline transition-transform transform hover:scale-105">
+                        Sign In as Operator
+                    </button>
+                </form>
+            </div>
+
+            <!-- Customer Login Form (Initially hidden) -->
+            <div id="customer-form" class="hidden">
+                <form method="POST" action="{{ url_for('login') }}" class="mt-6">
+                    <input type="hidden" name="login_type" value="customer">
+                    <div class="mb-4">
+                        <label for="consumerno" class="block text-gray-700 text-sm font-bold mb-2">Consumer Number</label>
+                        <input type="text" name="consumerno" id="consumerno" required class="shadow-inner appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="e.g., 800100200">
+                    </div>
+                    <div class="mb-6">
+                        <label for="meterno" class="block text-gray-700 text-sm font-bold mb-2">Meter Number (as Password)</label>
+                        <input type="password" name="meterno" id="meterno" required class="shadow-inner appearance-none border rounded w-full py-2 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="e.g., 55501">
+                    </div>
+                    <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg focus:outline-none focus:shadow-outline transition-transform transform hover:scale-105">
+                        Sign In as Customer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(tab) {
+        const operatorTab = document.getElementById('operator-tab');
+        const customerTab = document.getElementById('customer-tab');
+        const operatorForm = document.getElementById('operator-form');
+        const customerForm = document.getElementById('customer-form');
+
+        if (tab === 'operator') {
+            operatorTab.classList.add('text-indigo-600', 'border-indigo-600');
+            operatorTab.classList.remove('text-gray-500');
+            customerTab.classList.add('text-gray-500');
+            customerTab.classList.remove('text-indigo-600', 'border-indigo-600');
+            operatorForm.classList.remove('hidden');
+            customerForm.classList.add('hidden');
+        } else {
+            customerTab.classList.add('text-indigo-600', 'border-indigo-600');
+            customerTab.classList.remove('text-gray-500');
+            operatorTab.classList.add('text-gray-500');
+            operatorTab.classList.remove('text-indigo-600', 'border-indigo-600');
+            customerForm.classList.remove('hidden');
+            operatorForm.classList.add('hidden');
+        }
+    }
+</script>
+{% endblock %}

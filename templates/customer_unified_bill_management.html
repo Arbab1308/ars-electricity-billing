@@ -1,0 +1,292 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 py-8">
+  <div class="container mx-auto px-4 max-w-6xl">
+    <!-- Header -->
+    <div class="bg-white rounded-2xl shadow-xl p-6 mb-6">
+      <div class="flex justify-between items-center">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-800">⚡ Manual Bill Entry</h1>
+          <p class="text-gray-600 mt-1">Enter your meter readings manually to generate electricity bills</p>
+        </div>
+        <a href="{{ url_for('customer_dashboard') }}" 
+           class="px-6 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition">
+          ← Back to Dashboard
+        </a>
+      </div>
+    </div>
+
+    <!-- Single Tab Header -->
+    <div class="bg-white rounded-2xl shadow-xl mb-6">
+      <div class="px-6 py-4 bg-green-600 text-white rounded-2xl">
+        <div class="flex items-center">
+          <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mr-4">
+            <i class="fas fa-edit text-white text-lg"></i>
+          </div>
+          <div>
+            <h2 class="text-xl font-semibold">📝 Manual Bill Entry</h2>
+            <p class="text-green-100 text-sm">Enter meter readings manually to generate your electricity bill</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <!-- Main Content Area -->
+      <div class="lg:col-span-3">
+        
+        <!-- Manual Bill Entry Content -->
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <div class="flex items-center mb-6">
+            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+              <i class="fas fa-edit text-green-600 text-xl"></i>
+            </div>
+            <div>
+              <h2 class="text-2xl font-semibold text-gray-800">Manual Bill Entry</h2>
+              <p class="text-gray-600">Enter meter readings manually to generate your electricity bill</p>
+            </div>
+          </div>
+          
+          <form method="post" action="{{ url_for('customer_unified_bill_management') }}" class="space-y-6">
+            <input type="hidden" name="form_type" value="manual">
+            
+            <!-- Date and Time Section -->
+            <div class="bg-blue-50 rounded-lg p-4">
+              <h3 class="font-semibold text-blue-800 mb-4">📅 Bill Period & Date</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Bill Month *</label>
+                  <select name="bill_month" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                    {% set months = ['January', 'February', 'March', 'April', 'May', 'June', 
+                                     'July', 'August', 'September', 'October', 'November', 'December'] %}
+                    {% for month in months %}
+                      <option value="{{ month }}">
+                        {{ month }}
+                      </option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Bill Year *</label>
+                  <select name="bill_year" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                    {% for year in range(2020, 2030) %}
+                      <option value="{{ year }}">
+                        {{ year }}
+                      </option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Bill Date</label>
+                  <input type="date" name="bill_date" 
+                         value=""
+                         max=""
+                         class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                </div>
+              </div>
+            </div>
+
+            <!-- Reading Details Section -->
+            <div class="bg-yellow-50 rounded-lg p-4">
+              <h3 class="font-semibold text-yellow-800 mb-4">⚡ Meter Reading Details</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Previous Reading (kWh)</label>
+                  <input type="number" name="previous_reading" step="0.01" required
+                         value="{{ previous_reading or 0 }}"
+                         class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                         onchange="calculateBill()">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Current Reading (kWh) *</label>
+                  <input type="number" name="current_reading" step="0.01" required
+                         placeholder="Enter current meter reading"
+                         class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                         onchange="calculateBill()">
+                </div>
+              </div>
+            </div>
+
+            <!-- Tariff Selection -->
+            <div class="bg-purple-50 rounded-lg p-4">
+              <h3 class="font-semibold text-purple-800 mb-4">💰 Tariff Category</h3>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Category *</label>
+                  <select name="tariff_category" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" onchange="calculateBill()">
+                    <option value="Domestic">🏠 Domestic</option>
+                    <option value="Commercial">🏢 Commercial</option>
+                    <option value="Industrial">🏭 Industrial</option>
+                    <option value="Agricultural">🚜 Agricultural</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Connection Status</label>
+                  <select name="connection_status" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                    <option value="Active">✅ Active</option>
+                    <option value="Suspended">⏸️ Suspended</option>
+                    <option value="Disconnected">❌ Disconnected</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Real-time Bill Preview -->
+            <div id="bill-preview" class="hidden bg-green-50 rounded-lg p-6 border-2 border-green-200">
+              <h3 class="font-semibold text-green-800 mb-4">💡 Bill Preview</h3>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-2">
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Units Consumed:</span>
+                    <span id="units-display" class="font-semibold">0 kWh</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Energy Charges:</span>
+                    <span id="energy-charges" class="font-semibold">₹0</span>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Service Charge:</span>
+                    <span class="font-semibold">₹60</span>
+                  </div>
+                  <div class="flex justify-between text-lg font-bold border-t pt-2">
+                    <span class="text-green-800">Total Amount:</span>
+                    <span id="total-amount" class="text-green-600">₹0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Additional Details -->
+            <div class="bg-gray-50 rounded-lg p-4">
+              <label class="block text-sm font-medium text-gray-700 mb-2">Notes/Comments (Optional)</label>
+              <textarea name="notes" rows="3" 
+                       placeholder="Add any notes about this bill entry..."
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex space-x-4">
+              <button type="submit" name="action" value="save_draft"
+                      class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-6 rounded-lg transition">
+                <i class="fas fa-save mr-2"></i>Save as Draft
+              </button>
+              <button type="submit" name="action" value="generate_bill"
+                      class="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-green-700 hover:to-emerald-700 transition-all transform hover:scale-105">
+                <i class="fas fa-file-invoice-dollar mr-2"></i>Generate Bill & Make Payment Ready
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Sidebar Info -->
+      <div class="space-y-6">
+        <!-- Customer Info -->
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">👤 Account Details</h3>
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between">
+              <span class="text-gray-600">Consumer No:</span>
+              <span class="font-semibold">{{ session.consumerno }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Consumer Name:</span>
+              <span class="font-semibold">{{ session.consumername }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Current Status:</span>
+              <span class="font-semibold text-green-600">Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bill History -->
+        {% if recent_bills %}
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">📊 Recent Bills</h3>
+          <div class="space-y-2">
+            {% for bill in recent_bills[:3] %}
+            <div class="flex justify-between text-sm">
+              <span>{{ bill.month }} {{ bill.year }}</span>
+              <span class="font-semibold">₹{{ "%.2f"|format(bill.amountgen) }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Quick Help -->
+        <div class="bg-green-50 rounded-2xl p-6">
+          <h3 class="text-lg font-semibold text-green-800 mb-3">💡 Quick Help</h3>
+          <div class="text-sm text-green-700 space-y-3">
+            <div>
+              <p class="font-semibold">Manual Entry Tips:</p>
+              <ul class="ml-4 space-y-1 list-disc">
+                <li>Enter accurate meter readings</li>
+                <li>Select correct billing period</li>
+                <li>Review bill preview before submitting</li>
+                <li>Double-check current reading is higher than previous</li>
+                <li>Choose appropriate tariff category</li>
+              </ul>
+            </div>
+            <div class="mt-4 p-3 bg-green-100 rounded-lg">
+              <p class="font-semibold text-green-800 mb-2">✨ Pro Tips:</p>
+              <ul class="ml-4 space-y-1 list-disc text-xs">
+                <li>Save as draft if you're not ready to generate bill</li>
+                <li>Bill preview shows real-time calculations</li>
+                <li>Generated bills are payment-ready instantly</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+// Bill calculation function
+function calculateBill() {
+    const previousReading = parseFloat(document.querySelector('input[name="previous_reading"]').value) || 0;
+    const currentReading = parseFloat(document.querySelector('input[name="current_reading"]').value) || 0;
+    const tariffCategory = document.querySelector('select[name="tariff_category"]').value;
+    
+    if (currentReading > previousReading) {
+        const unitsConsumed = currentReading - previousReading;
+        
+        // Simple calculation (you can enhance this with actual tariff rates)
+        let energyCharges = 0;
+        let fixedCharges = 100; // Default
+        
+        // Basic slab calculation for demonstration
+        if (unitsConsumed <= 50) {
+            energyCharges = unitsConsumed * 4.89;
+        } else if (unitsConsumed <= 150) {
+            energyCharges = (50 * 4.89) + ((unitsConsumed - 50) * 5.4);
+        } else if (unitsConsumed <= 250) {
+            energyCharges = (50 * 4.89) + (100 * 5.4) + ((unitsConsumed - 150) * 6.41);
+        } else {
+            energyCharges = (50 * 4.89) + (100 * 5.4) + (100 * 6.41) + ((unitsConsumed - 250) * 7.16);
+        }
+        
+        const totalAmount = Math.ceil(energyCharges + fixedCharges + 60 + 10); // +60 service +10 meter rent
+        
+        // Update display
+        document.getElementById('units-display').textContent = unitsConsumed.toFixed(2) + ' kWh';
+        document.getElementById('energy-charges').textContent = '₹' + energyCharges.toFixed(2);
+        document.getElementById('total-amount').textContent = '₹' + totalAmount.toFixed(2);
+        document.getElementById('bill-preview').classList.remove('hidden');
+    } else {
+        document.getElementById('bill-preview').classList.add('hidden');
+    }
+}
+
+// Auto-calculate when page loads if values exist
+document.addEventListener('DOMContentLoaded', function() {
+    calculateBill();
+});
+</script>
+{% endblock %}

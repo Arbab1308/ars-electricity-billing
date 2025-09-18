@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Bill: Project Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            background-color: #f0f2f5;
+        }
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+            transform: scale(0.95);
+            visibility: hidden;
+        }
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+            visibility: visible;
+        }
+        .slide-content {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            padding: 3rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .presenter-notes {
+            position: fixed;
+            bottom: 5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            max-width: 80%;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .navigation {
+            position: fixed;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 100;
+        }
+        .nav-btn {
+            background-color: #4f46e5;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .nav-btn:hover {
+            background-color: #4338ca;
+            transform: translateY(-2px);
+        }
+        .nav-btn:disabled {
+            background-color: #a5b4fc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .slide-counter {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+        }
+        .icon {
+            width: 3rem;
+            height: 3rem;
+            stroke-width: 1.5;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Slide 1: Title -->
+    <div id="slide-1" class="slide active" data-notes="Welcome everyone. Today, I'm excited to present E-Bill, our solution to revolutionize the electricity billing experience.">
+        <div class="slide-content text-center bg-gradient-to-br from-indigo-600 to-purple-600 text-white">
+            <h1 class="text-6xl font-bold mb-4">E-Bill</h1>
+            <p class="text-2xl mb-8">Revolutionizing Your Electricity Billing Experience</p>
+            <p class="text-lg">A smarter, faster, and more convenient way to manage your bills.</p>
+        </div>
+    </div>
+
+    <!-- Slide 2: Problem Statement -->
+    <div id="slide-2" class="slide" data-notes="Let's start by looking at the problems with traditional billing methods. They are often time-consuming, prone to errors, and create a lot of paper waste.">
+        <div class="slide-content">
+            <h2 class="text-4xl font-bold mb-8 text-center text-indigo-600">The Hassle of Traditional Billing</h2>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <ul class="space-y-4 text-lg">
+                        <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">&#10007;</span> Time-consuming and tedious data entry.</li>
+                        <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">&#10007;</span> High probability of human errors.</li>
+                        <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">&#10007;</span> Difficulty in tracking and managing physical bills.</li>
+                        <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">&#10007;</span> Negative environmental impact of paper waste.</li>
+                    </ul>
+                </div>
+                <div class="flex justify-center">
+                    <img src="https://placehold.co/400x300/E9D5FF/4C1D95?text=Stressed+with+Bills" alt="Stressed with bills" class="rounded-lg shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/400x300/E9D5FF/4C1D95?text=Image+Not+Found';">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Our Solution -->
+    <div id="slide-3" class="slide" data-notes="Our solution is E-Bill, a one-stop web platform designed to simplify this entire process. It's built with a focus on user experience and efficiency.">
+        <div class="slide-content">
+            <h2 class="text-4xl font-bold mb-8 text-center text-indigo-600">Our Solution: The E-Bill Webpage</h2>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-12">
+                <div class="w-full md:w-1/2">
+                     <img src="https://placehold.co/500x350/C7D2FE/312E81?text=E-Bill+Homepage" alt="E-Bill Homepage" class="rounded-lg shadow-2xl transform transition duration-500 hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/500x350/C7D2FE/312E81?text=Image+Not+Found';">
+                </div>
+                <div class="w-full md:w-1/2 space-y-6">
+                    <h3 class="text-2xl font-semibold">Key Features:</h3>
+                    <div class="flex items-center gap-4"><div class="bg-indigo-100 p-2 rounded-full"><svg class="icon text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg></div><p>User-Friendly Interface</p></div>
+                    <div class="flex items-center gap-4"><div class="bg-indigo-100 p-2 rounded-full"><svg class="icon text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M10 21h7a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v11m0 5l4.879-4.879m0 0a3 3 0 104.243-4.242 3 3 0 00-4.243 4.242z"></path></svg></div><p>Automated Data Extraction</p></div>
+                    <div class="flex items-center gap-4"><div class="bg-indigo-100 p-2 rounded-full"><svg class="icon text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg></div><p>Manual Entry Option</p></div>
+                    <div class="flex items-center gap-4"><div class="bg-indigo-100 p-2 rounded-full"><svg class="icon text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg></div><p>Secure and Reliable</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Feature 1 - OCR -->
+    <div id="slide-4" class="slide" data-notes="Our flagship feature is Smart Text Extraction. Users can simply upload a photo of their bill, and our system, using OCR technology, automatically extracts all the relevant information.">
+        <div class="slide-content">
+            <h2 class="text-4xl font-bold mb-8 text-center text-indigo-600">Feature 1: Smart Text Extraction</h2>
+            <div class="text-center">
+                <p class="text-xl mb-8">Snap a photo, and let our AI do the work.</p>
+                <div class="flex flex-col md:flex-row items-center justify-around gap-4 text-lg">
+                    <div class="flex flex-col items-center p-4 rounded-lg transition duration-300">
+                        <div class="bg-indigo-100 p-4 rounded-full mb-4"><svg class="w-12 h-12 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg></div>
+                        <h3 class="font-semibold mb-2">1. Upload Photo</h3>
+                        <p class="text-gray-600">Upload a clear photo of your bill.</p>
+                    </div>
+                    <div class="text-indigo-400 text-4xl hidden md:block">&rarr;</div>
+                    <div class="flex flex-col items-center p-4 rounded-lg transition duration-300">
+                        <div class="bg-indigo-100 p-4 rounded-full mb-4"><svg class="w-12 h-12 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg></div>
+                        <h3 class="font-semibold mb-2">2. AI Extracts Text</h3>
+                        <p class="text-gray-600">Our AI extracts the text automatically.</p>
+                    </div>
+                    <div class="text-indigo-400 text-4xl hidden md:block">&rarr;</div>
+                    <div class="flex flex-col items-center p-4 rounded-lg transition duration-300">
+                        <div class="bg-indigo-100 p-4 rounded-full mb-4"><svg class="w-12 h-12 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                        <h3 class="font-semibold mb-2">3. Review & Confirm</h3>
+                        <p class="text-gray-600">Review and confirm the data.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Feature 2 - Manual Entry -->
+    <div id="slide-5" class="slide" data-notes="We also provide a manual entry option. This is for users who prefer it, or in cases where a bill photo might be unclear. The form is designed to be simple and intuitive.">
+        <div class="slide-content">
+            <h2 class="text-4xl font-bold mb-8 text-center text-indigo-600">Feature 2: Manual Data Entry</h2>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="text-lg">
+                    <h3 class="text-2xl font-semibold mb-4">Full Control, Your Way</h3>
+                    <p class="text-gray-700">For situations where you prefer to enter data by hand, our manual entry form is clean, simple, and guides you through the process step-by-step.</p>
+                    <ul class="mt-4 space-y-2 list-disc list-inside text-gray-600">
+                        <li>Intuitive and easy-to-use fields.</li>
+                        <li>Real-time validation to prevent errors.</li>
+                        <li>Works perfectly for worn-out or unclear bills.</li>
+                    </ul>
+                </div>
+                <div class="flex justify-center">
+                     <img src="https://placehold.co/450x300/EDE9FE/4338CA?text=Manual+Entry+Form" alt="Manual entry form" class="rounded-lg shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/450x300/EDE9FE/4338CA?text=Image+Not+Found';">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Technology Stack -->
+    <div id="slide-6" class="slide" data-notes="Now for a quick look at the technology that powers E-Bill. We've used a modern tech stack to ensure the application is robust, scalable, and secure.">
+        <div class="slide-content">
+            <h2 class="text-4xl font-bold mb-8 text-center text-indigo-600">How It Works: The Technology Stack</h2>
+            <div class="flex justify-center items-center">
+                <img src="https://placehold.co/800x400/F5F3FF/4F46E5?text=Frontend+->+Backend+->+Database+->+OCR+Engine" alt="Technology Stack Diagram" class="rounded-lg shadow-md" onerror="this.onerror=null;this.src='https://placehold.co/800x400/F5F3FF/4F46E5?text=Image+Not+Found';">
+            </div>
+             <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="p-4 bg-gray-100 rounded-lg">
+                    <h4 class="font-bold text-indigo-700">Frontend</h4>
+                    <p class="text-sm text-gray-600">React / Tailwind CSS</p>
+                </div>
+                <div class="p-4 bg-gray-100 rounded-lg">
+                    <h4 class="font-bold text-indigo-700">Backend</h4>
+                    <p class="text-sm text-gray-600">Node.js / Express</p>
+                </div>
+                <div class="p-4 bg-gray-100 rounded-lg">
+                    <h4 class="font-bold text-indigo-700">Database</h4>
+                    <p class="text-sm text-gray-600">MongoDB / Firebase</p>
+                </div>
+                <div class="p-4 bg-gray-100 rounded-lg">
+                    <h4 class="font-bold text-indigo-700">OCR Engine</h4>
+                    <p class="text-sm text-gray-600">Tesseract.js / Cloud Vision</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Benefits -->
+    <div id="slide-7" class="slide" data-notes="So, what are the key benefits for the end-user? E-Bill saves time, reduces errors, keeps you organized, and is environmentally friendly.">
+        <div class="slide-content">
+            <h2 class="text-4xl font-bold mb-8 text-center text-indigo-600">Why You'll Love E-Bill</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-center">
+                <div class="p-6 bg-indigo-50 rounded-xl">
+                    <h3 class="text-xl font-semibold mb-2">Saves Time</h3>
+                    <p>No more hours spent on manual data entry.</p>
+                </div>
+                <div class="p-6 bg-indigo-50 rounded-xl">
+                    <h3 class="text-xl font-semibold mb-2">Reduces Errors</h3>
+                    <p>Highly accurate data extraction minimizes mistakes.</p>
+                </div>
+                <div class="p-6 bg-indigo-50 rounded-xl">
+                    <h3 class="text-xl font-semibold mb-2">Organized</h3>
+                    <p>All your electricity bills, neatly stored in one place.</p>
+                </div>
+                <div class="p-6 bg-indigo-50 rounded-xl">
+                    <h3 class="text-xl font-semibold mb-2">Eco-Friendly</h3>
+                    <p>A small step towards a paperless future.</p>
+                </div>
+                <div class="p-6 bg-indigo-50 rounded-xl">
+                    <h3 class="text-xl font-semibold mb-2">Accessible 24/7</h3>
+                    <p>Access your billing history anytime, anywhere.</p>
+                </div>
+                 <div class="p-6 bg-indigo-50 rounded-xl">
+                    <h3 class="text-xl font-semibold mb-2">Secure</h3>
+                    <p>Your data is protected with modern security standards.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Future Scope -->
+    <div id="slide-8" class="slide" data-notes="This is just the beginning. We have a roadmap of exciting features we plan to add, including payment integration, usage analytics, and a dedicated mobile app.">
+        <div class="slide-content">
+            <h2 class="text-4xl font-bold mb-8 text-center text-indigo-600">What's Next for E-Bill?</h2>
+            <div class="max-w-3xl mx-auto">
+                <ul class="space-y-4 text-lg">
+                    <li class="flex items-center p-4 bg-gray-100 rounded-lg"><span class="text-green-500 mr-4">&#9733;</span> Payment gateway integration for direct bill payments.</li>
+                    <li class="flex items-center p-4 bg-gray-100 rounded-lg"><span class="text-green-500 mr-4">&#9733;</span> Usage analytics with charts to track consumption patterns.</li>
+                    <li class="flex items-center p-4 bg-gray-100 rounded-lg"><span class="text-green-500 mr-4">&#9733;</span> Automated bill payment reminders via email or SMS.</li>
+                    <li class="flex items-center p-4 bg-gray-100 rounded-lg"><span class="text-green-500 mr-4">&#9733;</span> A dedicated mobile application for iOS and Android.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Q&A -->
+    <div id="slide-9" class="slide" data-notes="To conclude, E-Bill offers a modern solution to an age-old problem. Thank you for your time, and I'm now open to any questions you may have.">
+        <div class="slide-content text-center bg-gradient-to-br from-indigo-600 to-purple-600 text-white">
+            <h1 class="text-6xl font-bold mb-6">Thank You</h1>
+            <p class="text-3xl">Any Questions?</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <button id="prevBtn" class="nav-btn">Previous</button>
+        <button id="nextBtn" class="nav-btn">Next</button>
+    </div>
+
+    <!-- Presenter Notes -->
+    <div id="presenterNotes" class="presenter-notes"></div>
+    
+    <!-- Slide Counter -->
+    <div id="slideCounter" class="slide-counter"></div>
+
+    <script>
+        // Self-executing function to encapsulate the presentation logic
+        (function() {
+            // --- STATE MANAGEMENT ---
+            let currentSlide = 1;
+            const slides = document.querySelectorAll('.slide');
+            const totalSlides = slides.length;
+
+            // --- UI ELEMENTS ---
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const presenterNotes = document.getElementById('presenterNotes');
+            const slideCounter = document.getElementById('slideCounter');
+
+            // --- FUNCTIONS ---
+
+            /**
+             * Updates the view to show the correct slide and UI elements.
+             * This is the central function for controlling the presentation's state.
+             */
+            function updateView() {
+                // Deactivate all slides first
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+
+                // Activate the current slide
+                const activeSlide = document.getElementById(`slide-${currentSlide}`);
+                if (activeSlide) {
+                    activeSlide.classList.add('active');
+                    updatePresenterNotes(activeSlide.dataset.notes);
+                }
+
+                // Update UI components
+                updateNavigationButtons();
+                updateSlideCounter();
+            }
+
+            /**
+             * Updates the presenter notes display.
+             * @param {string} notes - The notes for the current slide.
+             */
+            function updatePresenterNotes(notes) {
+                if (notes) {
+                    presenterNotes.textContent = notes;
+                    presenterNotes.style.opacity = '1';
+                } else {
+                    presenterNotes.style.opacity = '0';
+                }
+            }
+            
+            /**
+             * Updates the slide counter display.
+             */
+            function updateSlideCounter() {
+                slideCounter.textContent = `Slide ${currentSlide} / ${totalSlides}`;
+            }
+
+            /**
+             * Enables or disables navigation buttons based on the current slide.
+             */
+            function updateNavigationButtons() {
+                prevBtn.disabled = currentSlide === 1;
+                nextBtn.disabled = currentSlide === totalSlides;
+            }
+
+            /**
+             * Navigates to the next slide.
+             */
+            function goToNextSlide() {
+                if (currentSlide < totalSlides) {
+                    currentSlide++;
+                    updateView();
+                }
+            }
+
+            /**
+             * Navigates to the previous slide.
+             */
+            function goToPrevSlide() {
+                if (currentSlide > 1) {
+                    currentSlide--;
+                    updateView();
+                }
+            }
+            
+            /**
+             * Handles keyboard events for navigation.
+             * @param {KeyboardEvent} e - The keyboard event object.
+             */
+            function handleKeyPress(e) {
+                if (e.key === 'ArrowRight' || e.key === ' ') { // Space bar also goes next
+                    goToNextSlide();
+                } else if (e.key === 'ArrowLeft') {
+                    goToPrevSlide();
+                }
+            }
+
+            // --- EVENT LISTENERS ---
+            nextBtn.addEventListener('click', goToNextSlide);
+            prevBtn.addEventListener('click', goToPrevSlide);
+            document.addEventListener('keydown', handleKeyPress);
+
+            // --- INITIALIZATION ---
+            // Initial call to set up the first slide correctly on page load.
+            updateView();
+        })();
+    </script>
+</body>
+</html>

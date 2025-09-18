@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="min-h-screen bg-gray-100 flex items-center">
+  <div class="mx-auto w-full max-w-md bg-white rounded-2xl shadow-lg p-6 animate-fadein">
+    <div class="flex justify-between items-center mb-4">
+      <div>
+        <h2 class="text-2xl font-semibold text-gray-800">OpenCV Meter Reading</h2>
+        <p class="text-sm text-gray-600">Advanced computer vision text extraction</p>
+      </div>
+      <a href="{{ url_for('customer_dashboard') }}"
+         class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300 transition">
+        ← Back to Dashboard
+      </a>
+    </div>
+    
+    <!-- Info about OpenCV processing -->
+    <div class="mb-4 p-3 bg-blue-50 rounded border border-blue-200">
+      <div class="flex items-center">
+        <i class="fas fa-info-circle text-blue-600 mr-2"></i>
+        <span class="text-sm text-blue-800">
+          Using OpenCV + Tesseract OCR for enhanced meter reading detection
+        </span>
+      </div>
+    </div>
+
+    {% if error %}
+      <div class="mb-4 p-3 bg-red-100 text-red-800 rounded border-l-4 border-red-500">
+        {{ error }}
+      </div>
+    {% endif %}
+    {% if extracted and not error %}
+      <div class="mb-4 p-4 bg-green-50 rounded border border-green-200 text-green-800">
+        <div class="flex items-center mb-2">
+          <i class="fas fa-check-circle text-green-600 mr-2"></i>
+          <h3 class="font-semibold">✅ Reading Extracted Successfully</h3>
+        </div>
+        <div class="grid grid-cols-2 gap-4 text-sm">
+          <div>
+            <p><strong>Current Reading:</strong> {{ extracted }}</p>
+            <p><strong>Previous Reading:</strong> {{ previous_reading }}</p>
+          </div>
+          <div>
+            <p><strong>Units Consumed:</strong> {{ units_consumed }}</p>
+            <p><strong>Estimated Bill:</strong> ₹{{ new_bill }}</p>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" class="space-y-4">
+      <div>
+        <label class="block text-gray-700">Upload Meter Photo</label>
+        <input type="file" name="image" accept="image/png,image/jpeg" required
+               class="mt-1 w-full px-4 py-2 bg-gray-100 rounded border border-gray-300 focus:ring-2 focus:ring-indigo-500 transition" />
+      </div>
+      <button type="submit"
+              class="w-full py-3 bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-semibold rounded-lg hover:from-indigo-700 hover:to-blue-700 transition">
+        Upload & Recognize
+      </button>
+    </form>
+  </div>
+</div>
+
+<style>
+@keyframes fadein { from { opacity:0; transform: translateY(15px);} to { opacity:1; transform: translateY(0);} }
+.animate-fadein { animation: fadein 0.5s ease-out; }
+</style>
+{% endblock %}

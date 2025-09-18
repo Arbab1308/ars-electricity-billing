@@ -1,0 +1,293 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 py-8">
+  <div class="container mx-auto px-4 max-w-4xl">
+    <!-- Header -->
+    <div class="bg-white rounded-2xl shadow-xl p-6 mb-6">
+      <div class="flex justify-between items-center">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-800">💳 Pay Your Bill</h1>
+          <p class="text-gray-600 mt-1">{{ bill.month }} {{ bill.year }} | Consumer: {{ bill.consumerno }}</p>
+        </div>
+        <a href="{{ url_for('customer_view_bill', reading_id=bill.id) }}" 
+           class="px-6 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition">
+          ← Back to Bill
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Payment Form -->
+      <div class="lg:col-span-2">
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h2 class="text-xl font-semibold text-gray-800 mb-6">Select Payment Method</h2>
+          
+          <form method="post" class="space-y-6">
+            <!-- Amount -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Amount to Pay</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">₹</span>
+                <input type="number" name="amount" step="0.01" 
+                       value="{{ bill.amountgen }}" min="1" max="{{ bill.amountgen }}"
+                       class="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-lg font-semibold">
+              </div>
+              <p class="text-sm text-gray-600 mt-1">Full amount: ₹{{ bill.amountgen }}</p>
+            </div>
+
+            <!-- Payment Methods -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-4">Choose Payment Method</label>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- UPI -->
+                <label class="payment-method-card">
+                  <input type="radio" name="payment_method" value="UPI" class="sr-only" checked>
+                  <div class="payment-method-content">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                          <i class="fas fa-mobile-alt text-purple-600 text-xl"></i>
+                        </div>
+                        <div>
+                          <h3 class="font-semibold text-gray-800">UPI Payment</h3>
+                          <p class="text-sm text-gray-600">Pay using UPI apps</p>
+                        </div>
+                      </div>
+                      <div class="payment-method-check">
+                        <i class="fas fa-check text-white"></i>
+                      </div>
+                    </div>
+                  </div>
+                </label>
+
+                <!-- Net Banking -->
+                <label class="payment-method-card">
+                  <input type="radio" name="payment_method" value="NetBanking" class="sr-only">
+                  <div class="payment-method-content">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                          <i class="fas fa-university text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                          <h3 class="font-semibold text-gray-800">Net Banking</h3>
+                          <p class="text-sm text-gray-600">Pay via your bank</p>
+                        </div>
+                      </div>
+                      <div class="payment-method-check">
+                        <i class="fas fa-check text-white"></i>
+                      </div>
+                    </div>
+                  </div>
+                </label>
+
+                <!-- Card Payment -->
+                <label class="payment-method-card">
+                  <input type="radio" name="payment_method" value="Card" class="sr-only">
+                  <div class="payment-method-content">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+                          <i class="fas fa-credit-card text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                          <h3 class="font-semibold text-gray-800">Debit/Credit Card</h3>
+                          <p class="text-sm text-gray-600">Pay with your card</p>
+                        </div>
+                      </div>
+                      <div class="payment-method-check">
+                        <i class="fas fa-check text-white"></i>
+                      </div>
+                    </div>
+                  </div>
+                </label>
+
+                <!-- Cash -->
+                <label class="payment-method-card">
+                  <input type="radio" name="payment_method" value="Cash" class="sr-only">
+                  <div class="payment-method-content">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-3">
+                          <i class="fas fa-money-bill-wave text-yellow-600 text-xl"></i>
+                        </div>
+                        <div>
+                          <h3 class="font-semibold text-gray-800">Cash Payment</h3>
+                          <p class="text-sm text-gray-600">Pay at office</p>
+                        </div>
+                      </div>
+                      <div class="payment-method-check">
+                        <i class="fas fa-check text-white"></i>
+                      </div>
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="bg-gray-50 rounded-lg p-4">
+              <label class="flex items-start">
+                <input type="checkbox" required class="mt-1 mr-3 text-green-600">
+                <span class="text-sm text-gray-700">
+                  I agree to the <a href="#" class="text-green-600 hover:underline">terms and conditions</a> 
+                  and confirm that the payment details are correct.
+                </span>
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" 
+                    class="w-full bg-gradient-to-r from-green-600 to-emerald-600 text-white font-bold py-4 px-6 rounded-lg hover:from-green-700 hover:to-emerald-700 transition-all transform hover:scale-105 text-lg">
+              <i class="fas fa-lock mr-2"></i>Proceed to Pay ₹{{ bill.amountgen }}
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bill Summary Sidebar -->
+      <div class="space-y-6">
+        <!-- Bill Summary -->
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">📋 Bill Summary</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between">
+              <span class="text-gray-600">Consumer Name:</span>
+              <span class="font-semibold">{{ bill.consumername }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Consumer No:</span>
+              <span class="font-semibold">{{ bill.consumerno }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Bill Period:</span>
+              <span class="font-semibold">{{ bill.month }} {{ bill.year }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Units Consumed:</span>
+              <span class="font-semibold">{{ bill.units_consumed }}</span>
+            </div>
+            <hr class="my-3">
+            <div class="flex justify-between text-lg font-bold">
+              <span>Total Amount:</span>
+              <span class="text-green-600">₹{{ bill.amountgen }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security Info -->
+        <div class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-2xl p-6">
+          <h3 class="text-lg font-semibold text-blue-800 mb-3">🔒 Secure Payment</h3>
+          <ul class="text-sm text-blue-700 space-y-2">
+            <li class="flex items-center">
+              <i class="fas fa-shield-alt mr-2"></i>
+              SSL encrypted transaction
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-lock mr-2"></i>
+              Bank-grade security
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-receipt mr-2"></i>
+              Instant payment receipt
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone mr-2"></i>
+              24/7 customer support
+            </li>
+          </ul>
+        </div>
+
+        <!-- Payment Methods Info -->
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h3 class="text-lg font-semibold text-gray-800 mb-3">💡 Payment Tips</h3>
+          <ul class="text-sm text-gray-600 space-y-2">
+            <li>• UPI payments are processed instantly</li>
+            <li>• Net banking may take 2-3 minutes</li>
+            <li>• Keep your transaction ID safe</li>
+            <li>• Payment receipt will be emailed</li>
+          </ul>
+        </div>
+
+        <!-- Contact Support -->
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h3 class="text-lg font-semibold text-gray-800 mb-3">📞 Need Help?</h3>
+          <div class="space-y-2 text-sm">
+            <p class="text-gray-600">Customer Support:</p>
+            <p class="font-semibold">📞 {{ config.support_phone }}</p>
+            <p class="font-semibold">📧 {{ config.support_email }}</p>
+            <p class="text-gray-600 mt-2">Available 24/7</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.payment-method-card {
+  cursor: pointer;
+  display: block;
+}
+
+.payment-method-content {
+  border: 2px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  transition: all 0.2s;
+  background: white;
+}
+
+.payment-method-card:hover .payment-method-content {
+  border-color: #10b981;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.payment-method-card input:checked + .payment-method-content {
+  border-color: #10b981;
+  background: #f0fdf4;
+}
+
+.payment-method-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.payment-method-card input:checked + .payment-method-content .payment-method-check {
+  background: #10b981;
+}
+
+.payment-method-card input:not(:checked) + .payment-method-content .payment-method-check i {
+  display: none;
+}
+</style>
+
+<script>
+// Add some interactivity
+document.addEventListener('DOMContentLoaded', function() {
+  const paymentMethods = document.querySelectorAll('input[name="payment_method"]');
+  const amountInput = document.querySelector('input[name="amount"]');
+  const submitButton = document.querySelector('button[type="submit"]');
+  
+  // Update submit button text when amount changes
+  amountInput.addEventListener('input', function() {
+    const amount = parseFloat(this.value) || 0;
+    submitButton.innerHTML = `<i class="fas fa-lock mr-2"></i>Proceed to Pay ₹${amount.toFixed(2)}`;
+  });
+  
+  // Add payment method selection feedback
+  paymentMethods.forEach(method => {
+    method.addEventListener('change', function() {
+      // Add visual feedback or additional form fields based on payment method
+      console.log('Selected payment method:', this.value);
+    });
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,279 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8">
+  <div class="container mx-auto px-4">
+    <!-- Header -->
+    <div class="bg-white rounded-2xl shadow-xl p-6 mb-6">
+      <div class="flex justify-between items-center">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-800">Electricity Bill</h1>
+          <p class="text-gray-600 mt-1">{{ bill.month }} {{ bill.year }} | Reading Date: {{ bill.reading_date.strftime('%d %b %Y') }}</p>
+        </div>
+        <div class="flex space-x-3">
+          <a href="{{ url_for('customer_dashboard') }}" 
+             class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition">
+            ← Dashboard
+          </a>
+          {% if bill.payment_status != 'Paid' %}
+          <a href="{{ url_for('customer_pay_bill', reading_id=bill.id) }}" 
+             class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+            💳 Pay Now
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Main Bill Details -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- Customer Information -->
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h2 class="text-xl font-semibold text-gray-800 mb-4">👤 Customer Information</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm text-gray-600">Consumer Name</label>
+              <p class="font-semibold text-gray-800">{{ bill.consumername }}</p>
+            </div>
+            <div>
+              <label class="text-sm text-gray-600">Consumer Number</label>
+              <p class="font-semibold text-gray-800">{{ bill.consumerno }}</p>
+            </div>
+            <div>
+              <label class="text-sm text-gray-600">Meter Number</label>
+              <p class="font-semibold text-gray-800">{{ bill.meterno }}</p>
+            </div>
+            <div>
+              <label class="text-sm text-gray-600">Tariff Category</label>
+              <p class="font-semibold text-gray-800">{{ bill.tariff_category }}</p>
+            </div>
+            <div class="md:col-span-2">
+              <label class="text-sm text-gray-600">Address</label>
+              <p class="font-semibold text-gray-800">{{ bill.address }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Meter Reading Details -->
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h2 class="text-xl font-semibold text-gray-800 mb-4">📊 Meter Reading Details</h2>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="text-center p-4 bg-blue-50 rounded-lg">
+              <p class="text-sm text-gray-600">Previous Reading</p>
+              <p class="text-2xl font-bold text-blue-600">{{ bill.previous_reading }}</p>
+            </div>
+            <div class="text-center p-4 bg-green-50 rounded-lg">
+              <p class="text-sm text-gray-600">Current Reading</p>
+              <p class="text-2xl font-bold text-green-600">{{ bill.current_reading }}</p>
+            </div>
+            <div class="text-center p-4 bg-orange-50 rounded-lg">
+              <p class="text-sm text-gray-600">Units Consumed</p>
+              <p class="text-2xl font-bold text-orange-600">{{ bill.units_consumed }}</p>
+            </div>
+            <div class="text-center p-4 bg-purple-50 rounded-lg">
+              <p class="text-sm text-gray-600">Reading Method</p>
+              <p class="text-sm font-bold text-purple-600">{{ bill.extraction_method }}</p>
+              {% if bill.ocr_confidence > 0 %}
+              <p class="text-xs text-purple-500">{{ bill.ocr_confidence }}% confidence</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <!-- Bill Breakdown -->
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h2 class="text-xl font-semibold text-gray-800 mb-4">💰 Bill Breakdown</h2>
+          
+          <!-- Energy Charges -->
+          <div class="mb-6">
+            <h3 class="font-semibold text-gray-700 mb-3">Energy Charges</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="bg-gray-50">
+                  <tr>
+                    <th class="px-4 py-2 text-left">Slab</th>
+                    <th class="px-4 py-2 text-right">Units</th>
+                    <th class="px-4 py-2 text-right">Rate (₹/unit)</th>
+                    <th class="px-4 py-2 text-right">Amount (₹)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for charge in bill_breakdown.energy_charges %}
+                  <tr class="border-b">
+                    <td class="px-4 py-2">{{ charge.slab }}</td>
+                    <td class="px-4 py-2 text-right">{{ charge.units }}</td>
+                    <td class="px-4 py-2 text-right">{{ "%.2f"|format(charge.rate) }}</td>
+                    <td class="px-4 py-2 text-right font-semibold">{{ "%.2f"|format(charge.amount) }}</td>
+                  </tr>
+                  {% endfor %}
+                  <tr class="bg-blue-50 font-semibold">
+                    <td class="px-4 py-2" colspan="3">Total Energy Charges</td>
+                    <td class="px-4 py-2 text-right">₹{{ "%.2f"|format(bill_breakdown.total_energy) }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Other Charges -->
+          <div class="mb-6">
+            <h3 class="font-semibold text-gray-700 mb-3">Other Charges</h3>
+            <div class="space-y-2">
+              <div class="flex justify-between">
+                <span>Fixed Charge</span>
+                <span class="font-semibold">₹{{ bill_breakdown.fixed_charge }}</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Meter Rent</span>
+                <span class="font-semibold">₹{{ bill_breakdown.meter_rent }}</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Service Charge</span>
+                <span class="font-semibold">₹{{ bill_breakdown.service_charge }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Total Amount -->
+          <div class="border-t-2 border-gray-200 pt-4">
+            <div class="flex justify-between items-center text-xl font-bold">
+              <span>Total Amount</span>
+              <span class="text-green-600">₹{{ bill.amountgen }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment History -->
+        {% if payment_history %}
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h2 class="text-xl font-semibold text-gray-800 mb-4">💳 Recent Payments</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-4 py-2 text-left">Date</th>
+                  <th class="px-4 py-2 text-left">Method</th>
+                  <th class="px-4 py-2 text-right">Amount</th>
+                  <th class="px-4 py-2 text-center">Status</th>
+                  <th class="px-4 py-2 text-left">Transaction ID</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for payment in payment_history %}
+                <tr class="border-b">
+                  <td class="px-4 py-2">{{ payment.payment_date.strftime('%d %b %Y') }}</td>
+                  <td class="px-4 py-2">{{ payment.payment_method }}</td>
+                  <td class="px-4 py-2 text-right font-semibold">₹{{ payment.amount }}</td>
+                  <td class="px-4 py-2 text-center">
+                    <span class="px-2 py-1 rounded-full text-xs
+                      {% if payment.payment_status == 'Success' %}bg-green-100 text-green-800
+                      {% elif payment.payment_status == 'Pending' %}bg-yellow-100 text-yellow-800
+                      {% else %}bg-red-100 text-red-800{% endif %}">
+                      {{ payment.payment_status }}
+                    </span>
+                  </td>
+                  <td class="px-4 py-2 text-xs font-mono">{{ payment.transaction_id }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Sidebar -->
+      <div class="space-y-6">
+        <!-- Payment Status -->
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">💳 Payment Status</h3>
+          <div class="text-center">
+            <div class="mb-4">
+              <span class="px-4 py-2 rounded-full text-sm font-semibold
+                {% if bill.payment_status == 'Paid' %}bg-green-100 text-green-800
+                {% elif bill.payment_status == 'Partial' %}bg-yellow-100 text-yellow-800
+                {% elif bill.payment_status == 'Overdue' %}bg-red-100 text-red-800
+                {% else %}bg-blue-100 text-blue-800{% endif %}">
+                {{ bill.payment_status }}
+              </span>
+            </div>
+            <div class="text-2xl font-bold text-gray-800 mb-2">₹{{ bill.amountgen }}</div>
+            <p class="text-sm text-gray-600">Total Amount Due</p>
+            
+            {% if bill.payment_status != 'Paid' %}
+            <a href="{{ url_for('customer_pay_bill', reading_id=bill.id) }}" 
+               class="mt-4 w-full bg-gradient-to-r from-green-600 to-emerald-600 text-white font-semibold py-3 px-4 rounded-lg hover:from-green-700 hover:to-emerald-700 transition-all transform hover:scale-105 inline-block">
+              💳 Pay Now
+            </a>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Connection Status -->
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">🔌 Connection Status</h3>
+          <div class="text-center">
+            <span class="px-4 py-2 rounded-full text-sm font-semibold
+              {% if bill.connection_status == 'Active' %}bg-green-100 text-green-800
+              {% elif bill.connection_status == 'Suspended' %}bg-yellow-100 text-yellow-800
+              {% else %}bg-red-100 text-red-800{% endif %}">
+              {{ bill.connection_status }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">⚡ Quick Actions</h3>
+          <div class="space-y-3">
+            <a href="{{ url_for('customer_add_meter_reading') }}" 
+               class="w-full bg-blue-600 text-white text-center py-2 px-4 rounded-lg hover:bg-blue-700 transition block">
+              📊 Add New Reading
+            </a>
+            <button onclick="window.print()" 
+                    class="w-full bg-gray-600 text-white text-center py-2 px-4 rounded-lg hover:bg-gray-700 transition">
+              🖨️ Print Bill
+            </button>
+            <a href="mailto:{{ bill.email }}?subject=Bill Inquiry - {{ bill.consumerno }}" 
+               class="w-full bg-purple-600 text-white text-center py-2 px-4 rounded-lg hover:bg-purple-700 transition block">
+              📧 Email Support
+            </a>
+          </div>
+        </div>
+
+        <!-- Bill Summary -->
+        <div class="bg-gradient-to-br from-indigo-50 to-blue-100 rounded-2xl p-6">
+          <h3 class="text-lg font-semibold text-indigo-800 mb-3">📋 Bill Summary</h3>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between">
+              <span class="text-indigo-700">Bill Period:</span>
+              <span class="font-semibold text-indigo-800">{{ bill.month }} {{ bill.year }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-indigo-700">Units:</span>
+              <span class="font-semibold text-indigo-800">{{ bill.units_consumed }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-indigo-700">Category:</span>
+              <span class="font-semibold text-indigo-800">{{ bill.tariff_category }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-indigo-700">Reading Method:</span>
+              <span class="font-semibold text-indigo-800">{{ bill.extraction_method }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; }
+  .bg-gradient-to-br { background: white !important; }
+  .shadow-xl { box-shadow: none !important; }
+}
+</style>
+{% endblock %}
